@@ -2,15 +2,8 @@
 tipo: sessao_ia
 status: ativo
 atualizado: 2027-01-01
-autor: CLAUDE
+autor: CODEX
 ---
 
 # Última sessão
-
-- **Data:** 2027-01-01
-- **IA:** CLAUDE (Claude Code, Maestri)
-- **Assunto:** configuração inicial do Celebro (Obsidian + GitHub + protocolo das IAs)
-- **Registro:** [[2027-01-01_1115_CLAUDE_configuracao_celebro]]
-
-## Resumo
-Ver a nota de sessão. Próximos passos em [[PENDENCIAS]].
+Em 01/01/2027 CODEX aprovou a nota FC03. Ver [[2027-01-01_1111_CODEX_teste_e2e]]. Falta integrar e conferir no Obsidian.
