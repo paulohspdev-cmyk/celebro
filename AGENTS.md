@@ -52,9 +52,12 @@ Use o relógio local (`Get-Date` / `date`), que está no fuso de Brasília. Nunc
 |---|---|
 | Registro de sessão, contexto, pendência, transferência, correção de digitação | direto na `main` (`salvar`) |
 | Conhecimento novo ou alterado em `03_MEMORIA`, procedimento, dado de equipamento real, decisão técnica | **revisão**: `celebro.py revisao --ia X --nome assunto` → editar → `salvar` (publica o ramo e mostra o link do pull request) |
-| Aprovação | **outra** IA ou Paulo: `celebro.py aprovar --ia Y --ramo revisao/X/assunto` (o script recusa autoaprovação) |
+| Revisão | **outra** IA ou Paulo, no próprio ramo: parecer em `09_INTEGRACAO_IA/Revisoes_Cruzadas/` (modelo `TPL_Revisao`, com `revisor:` e `parecer: aprovado`), commitado com a **própria** origem. Se aprovado, atualiza `revisado_por` e `maturidade` da nota |
+| Incorporação | qualquer agente: `celebro.py aprovar --ia Y --ramo revisao/X/assunto`. O script só faz o merge se o ramo tiver parecer `aprovado` de uma IA diferente da proponente (a do 1º commit). O merge registra `Proposto-por`, `Aprovado-por` e `Executado-por` |
 
-O revisor registra o parecer em `09_INTEGRACAO_IA/Revisoes_Cruzadas/` (modelo `TPL_Revisao`) e, ao aprovar, atualiza `revisado_por` e `maturidade` da nota.
+**IAs em sandbox** (Codex CLI, ChatGPT Web) que não conseguem publicar: commitam num clone próprio ou abrem um pull request. Um agente local busca os commits originais (`git fetch <clone> <hash>`) e integra por fast-forward, sem reescrever autoria. Ver [[ERR-codex-sandbox-codificacao-e-git]].
+
+Grave arquivos sempre em **UTF-8 sem BOM**; `celebro.py verificar` acusa acentos corrompidos.
 
 ## 4. Conflitos e recuperação
 
