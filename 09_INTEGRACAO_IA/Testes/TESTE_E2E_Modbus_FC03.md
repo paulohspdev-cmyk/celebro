@@ -1,13 +1,13 @@
 ---
 tipo: conhecimento
 status: ativo
-maturidade: pesquisado
+maturidade: revisado
 atualizado: 2027-01-01
 autor: CLAUDE
 fontes:
   - "Modbus Application Protocol Specification V1.1b3, modbus.org (acesso 2027-01-01)"
 licenca: "conteúdo próprio; especificação citada por referência"
-revisado_por: []
+revisado_por: [CODEX]
 teste_e2e: true
 ---
 
