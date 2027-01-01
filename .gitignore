@@ -1,0 +1,29 @@
+# Obsidian: estado pessoal da janela e caches (nao versionar)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+.obsidian/cache
+.obsidian/plugins/*/data.json
+.trash/
+
+# Sistema operacional / temporarios
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+~$*
+
+# Credenciais e segredos (nunca versionar)
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+credentials*.json
+secrets*.*
+
+# Logs e temporarios da infraestrutura
+10_INFRA/Logs/**/*.log
+10_INFRA/Temporarios/**
+!10_INFRA/Temporarios/**/.gitkeep
