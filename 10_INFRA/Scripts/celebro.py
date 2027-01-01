@@ -513,6 +513,8 @@ def cmd_verificar(_):
         if p.suffix != ".md":
             continue
         rel = p.relative_to(REPO).as_posix()
+        if "/Documentos/" in rel:  # copias literais de documentos de projeto
+            continue
         txt = p.read_text(encoding="utf-8", errors="replace")
         if rel.split("/")[0] not in ("00_INICIO",) and not rel.startswith("10_INFRA/Modelos") and not txt.startswith("---\n") \
                 and p.name not in ("AGENTS.md", "CLAUDE.md", "GEMINI.md", "README.md"):

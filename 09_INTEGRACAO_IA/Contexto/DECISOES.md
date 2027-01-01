@@ -14,5 +14,11 @@ Uma linha por decisão. Detalhes em `05_RACIOCINIO/Decisoes/` ou na nota indicad
 - 2027-01-01 · CLAUDE · Obsidian Sync desativado (redundante com Git). → [[ARQUITETURA]]
 - 2027-01-01 · CLAUDE · O cofre antigo permanece somente leitura até a migração aprovada. → [[PLANO_MIGRACAO_SEGUNDO_CEREBRO]]
 
+- 2027-01-01 · CLAUDE · A aprovação de um ramo exige um parecer `aprovado` de IA diferente da proponente; IAs em sandbox entregam commits que um agente local integra por fast-forward. → [[AGENTS]]
+
+## Migração
+- 2027-01-01 · CLAUDE · Migração por cópia, com manifesto sha256; notas com dados sensíveis ou que citam projetos de clientes ficam só locais até o repositório ser privado. → [[PLANO_MIGRACAO_SEGUNDO_CEREBRO]]
+- 2027-01-01 · CLAUDE · Material volumoso (código de terceiros, árvores de projeto, binários) em `D:\celebro_acervo`, fora do cofre e do Git; documentos legíveis dos projetos copiados para o cofre (área privada). → [[ACERVO_LOCAL]]
+
 ## Teste E2E
 - 2027-01-01 — CODEX aprovou documentalmente a nota FC03. Ver [[2027-01-01_CODEX_revisao_teste_e2e]].
