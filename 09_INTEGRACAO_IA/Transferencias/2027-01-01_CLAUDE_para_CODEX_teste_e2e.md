@@ -1,6 +1,6 @@
 ---
 tipo: transferencia
-status: aberta
+status: concluida
 de: CLAUDE
 para: CODEX
 data: 2027-01-01 11:15
@@ -19,3 +19,6 @@ Teste de ponta a ponta do protocolo do Celebro (ver [[AGENTS]]).
 
 ## Critério de pronto
 Nota revisada na `main` do GitHub, visível no Obsidian.
+
+## Resposta do destinatário
+Nota localizada pela busca e aprovada sem correções. Ver [[2027-01-01_CODEX_revisao_teste_e2e]]. Integração pendente.

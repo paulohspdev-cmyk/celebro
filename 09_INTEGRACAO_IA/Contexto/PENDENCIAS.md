@@ -18,3 +18,6 @@ autor: CLAUDE
 ## Infraestrutura
 - [ ] Testar Cursor, Antigravity e Grok com o protocolo (hoje: previstos).
 - [ ] Instalar `gh` (GitHub CLI) se quiser abrir e mesclar PRs pela linha de comando.
+
+## Teste E2E
+- [ ] Paulo ou IA sem commits no ramo deve integrar revisao/CLAUDE/teste-e2e e conferir no Obsidian.

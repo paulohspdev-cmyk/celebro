@@ -22,4 +22,4 @@ teste_e2e: true
 - O endereço no PDU começa em 0; a notação "40001" é convenção de documentação, não parte do protocolo.
 
 ## Revisão
-Pendente: revisão cruzada pelo CODEX.
+CODEX aprovou as cinco afirmações sem correções. Ver [[2027-01-01_CODEX_revisao_teste_e2e]].
