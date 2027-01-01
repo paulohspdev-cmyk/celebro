@@ -3,8 +3,38 @@
     {
       "type": "file",
       "ctime": 0,
-      "path": "00_INICIO/In\u00edcio.md",
-      "title": "In\u00edcio"
+      "path": "00_INICIO/Início.md",
+      "title": "Início"
+    },
+    {
+      "type": "file",
+      "ctime": 0,
+      "path": "00_INICIO/Painel do Conhecimento.base",
+      "title": "Painel do Conhecimento"
+    },
+    {
+      "type": "file",
+      "ctime": 0,
+      "path": "AGENTS.md",
+      "title": "Protocolo das IAs"
+    },
+    {
+      "type": "file",
+      "ctime": 0,
+      "path": "09_INTEGRACAO_IA/Contexto/ESTADO_ATUAL.md",
+      "title": "Estado atual"
+    },
+    {
+      "type": "file",
+      "ctime": 0,
+      "path": "09_INTEGRACAO_IA/Contexto/PENDENCIAS.md",
+      "title": "Pendências"
+    },
+    {
+      "type": "file",
+      "ctime": 0,
+      "path": "03_MEMORIA/22_MEMORIA_COGNITIVA/MAPA_DA_MEMORIA.md",
+      "title": "Mapa da memória"
     }
   ]
 }

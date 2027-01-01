@@ -1,0 +1,124 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'tipo'
+    - 'tipo != "indice"'
+    - not:
+        - 'file.inFolder("10_INFRA/Modelos")'
+        - 'file.inFolder("11_ARQUIVO")'
+
+formulas:
+  dias_sem_revisao: 'if(atualizado, (today() - date(atualizado)).days, "")'
+  area: 'file.path.split("/")[0]'
+
+properties:
+  note.tipo:
+    displayName: Tipo
+  note.maturidade:
+    displayName: Maturidade
+  note.status:
+    displayName: Status
+  note.autor:
+    displayName: Autor
+  note.atualizado:
+    displayName: Atualizado
+  formula.dias_sem_revisao:
+    displayName: "Dias sem revisão"
+  formula.area:
+    displayName: Área
+
+views:
+  - type: table
+    name: "Recentes"
+    limit: 50
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order:
+      - file.name
+      - formula.area
+      - tipo
+      - maturidade
+      - autor
+      - file.mtime
+
+  - type: kanban
+    name: "Por maturidade"
+    groupBy:
+      property: note.maturidade
+      direction: ASC
+    groupOrder:
+      - bruto
+      - pesquisado
+      - revisado
+      - testado
+      - homologado
+      - null
+    order:
+      - file.name
+      - tipo
+      - autor
+
+  - type: table
+    name: "Aguardando revisão"
+    filters:
+      or:
+        - 'maturidade == "pesquisado"'
+        - 'maturidade == "bruto"'
+        - 'tipo == "revisao" && status == "aberta"'
+    order:
+      - file.name
+      - tipo
+      - autor
+      - atualizado
+
+  - type: table
+    name: "Equipamentos"
+    filters: 'tipo == "equipamento"'
+    groupBy:
+      property: note.fabricante
+      direction: ASC
+    order:
+      - file.name
+      - fabricante
+      - modelo
+      - maturidade
+      - versao_aplicavel
+
+  - type: table
+    name: "Erros e soluções"
+    filters: 'tipo == "erro_solucao"'
+    order:
+      - file.name
+      - equipamento
+      - maturidade
+      - atualizado
+
+  - type: table
+    name: "Possivelmente desatualizadas"
+    filters: 'formula.dias_sem_revisao != "" && formula.dias_sem_revisao > 365'
+    sort:
+      - property: formula.dias_sem_revisao
+        direction: DESC
+    order:
+      - file.name
+      - formula.area
+      - atualizado
+      - formula.dias_sem_revisao
+
+  - type: table
+    name: "Sessões e transferências das IAs"
+    filters:
+      or:
+        - 'tipo == "sessao_ia"'
+        - 'tipo == "transferencia"'
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order:
+      - file.name
+      - tipo
+      - ia
+      - de
+      - para
+      - status

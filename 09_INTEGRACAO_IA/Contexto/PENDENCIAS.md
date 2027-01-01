@@ -1,0 +1,20 @@
+---
+tipo: indice
+status: ativo
+atualizado: 2027-01-01
+autor: CLAUDE
+---
+
+# Pendências
+
+## Paulo (decisão/ação humana)
+- [ ] Tornar o repositório GitHub **privado** antes de qualquer conteúdo confidencial.
+- [ ] Ativar *branch protection* na `main` (bloquear force push e exclusão).
+- [ ] Autorizar a troca das instruções globais das IAs (`~/.claude/SEGUNDO_CEREBRO.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`) e do MCP `segundo-cerebro`, que apontam para `D:\Segundo_Cerebro` (caminho que não existe mais).
+- [ ] Autorizar o conector GitHub no ChatGPT Web (somente leitura + pull request).
+- [ ] Aprovar o plano de migração do cofre antigo.
+- [ ] Atualizar o instalador do Obsidian (1.15.1 → atual).
+
+## Infraestrutura
+- [ ] Testar Cursor, Antigravity e Grok com o protocolo (hoje: previstos).
+- [ ] Instalar `gh` (GitHub CLI) se quiser abrir e mesclar PRs pela linha de comando.

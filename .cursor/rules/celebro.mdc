@@ -1,0 +1,6 @@
+---
+description: Protocolo do Celebro (memória compartilhada das IAs)
+alwaysApply: true
+---
+Siga integralmente o protocolo em `AGENTS.md` (raiz do repositório).
+Identidade nos commits: `CURSOR`. Use sempre `py 10_INFRA/Scripts/celebro.py` para iniciar, salvar e pesquisar.

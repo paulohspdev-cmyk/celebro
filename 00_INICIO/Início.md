@@ -14,6 +14,13 @@ Memória tecnológica compartilhada entre o Paulo e as IAs. Clique em uma área 
 > - **Ver conexões:** `Ctrl+G` (gráfico)
 > - Conhecimento **pesquisado** ≠ **testado** ≠ **homologado**. Marque isso na propriedade `status` da nota.
 
+## Acesso rápido
+
+- 📊 [[Painel do Conhecimento.base|Painel do Conhecimento]]: recentes, maturidade, revisão, equipamentos, erros, desatualizadas
+- 🤝 [[AGENTS|Protocolo das IAs]] · [[CAPACIDADES_DAS_IAS|Capacidades das IAs]] · [[ARQUITETURA|Arquitetura]]
+- 🧭 [[MAPA_DA_MEMORIA|Mapa da memória]]: onde guardar cada coisa
+- 📌 [[ESTADO_ATUAL|Estado atual]] · [[PENDENCIAS|Pendências]] · [[DECISOES|Decisões]] · [[ULTIMA_SESSAO|Última sessão]]
+
 ## Ciclo do conhecimento
 
 | # | Área | Para que serve |

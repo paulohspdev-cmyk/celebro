@@ -1,1 +1,14 @@
-{}
+{
+  "userIgnoreFilters": [
+    "10_INFRA/Modelos/",
+    "11_ARQUIVO/",
+    "10_INFRA/Temporarios/"
+  ],
+  "newFileLocation": "folder",
+  "newFileFolderPath": "01_PERCEPCAO/Entrada",
+  "attachmentFolderPath": "./Imagens",
+  "alwaysUpdateLinks": true,
+  "newLinkFormat": "shortest",
+  "showUnsupportedFiles": false,
+  "propertiesInDocument": "visible"
+}

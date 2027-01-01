@@ -1,0 +1,11 @@
+* text=auto
+*.md text eol=lf
+*.base text eol=lf
+*.canvas text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+10_INFRA/Scripts/hooks/* text eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.zip binary
