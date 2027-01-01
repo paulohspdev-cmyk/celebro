@@ -48,6 +48,8 @@ SEGREDOS = [
     re.compile(r"\bxox[abp]-[A-Za-z0-9-]{10,}\b"),
 ]
 
+MOJIBAKE = re.compile(r"[a-zA-Z](§§|×)[a-zA-Z]|Ã[£§©¡³ª­]|Ã\x83|â€")
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
@@ -326,20 +328,55 @@ def cmd_revisao(a):
     print(f"Ramo de revisao criado: {ramo}. Edite e rode: celebro.py salvar --ia {ia} -m \"...\"")
 
 
+REVISOES = "09_INTEGRACAO_IA/Revisoes_Cruzadas/"
+
+
+def analisar_revisao(ramo: str) -> tuple[str, set[str]]:
+    """Proponente = origem do primeiro commit do ramo. Revisores validos = quem commitou (com a propria
+    origem) um parecer 'aprovado' em Revisoes_Cruzadas, com revisor diferente do proponente."""
+    raiz = lambda x: x.split("_")[0]
+    commits = out("log", "--reverse", "--format=%H %s", f"origin/{MAIN}..origin/{ramo}").splitlines()
+    if not commits:
+        raise Erro(f"O ramo {ramo} nao tem commits novos em relacao a {MAIN}.")
+    proponente = commits[0].split(" ", 1)[1].split(":")[0]
+    revisores = set()
+    for linha in commits:
+        h, assunto = linha.split(" ", 1)
+        origem = assunto.split(":")[0]
+        if raiz(origem) == raiz(proponente):
+            continue
+        arquivos = out("diff-tree", "--no-commit-id", "--name-only", "-r", h).splitlines()
+        for f in arquivos:
+            if not f.startswith(REVISOES):
+                continue
+            txt = git("show", f"origin/{ramo}:{f}", check=False).stdout
+            rev = re.search(r"^revisor:\s*(\S+)", txt, re.M)
+            par = re.search(r"^parecer:\s*(.+)$", txt, re.M)
+            if rev and par and par.group(1).strip().lower().startswith("aprovado") \
+                    and raiz(rev.group(1).upper()) == raiz(origem) and raiz(origem) != raiz(proponente):
+                revisores.add(origem)
+    return proponente, revisores
+
+
 def cmd_aprovar(a):
     ia = validar_ia(a.ia)
     if sujo():
         raise Erro("Ha alteracoes nao salvas; salve-as antes de aprovar.")
     fetch()
-    autores = {s.split(":")[0].split("_")[0] for s in
-               out("log", "--format=%s", f"origin/{MAIN}..origin/{a.ramo}").splitlines() if s}
-    if ia.split("_")[0] in autores and not a.autoaprovar:
-        raise Erro(f"O ramo contem commits de {ia}. A aprovacao deve ser de outra IA ou de Paulo (revisao cruzada).")
+    proponente, revisores = analisar_revisao(a.ramo)
+    raiz = lambda x: x.split("_")[0]
+    if not a.autoaprovar:
+        if not revisores:
+            raise Erro(f"O ramo {a.ramo} nao tem parecer 'aprovado' em {REVISOES} feito e commitado por "
+                       f"uma IA diferente de {proponente}. Revisao cruzada obrigatoria.")
     pegar_trava(ia, f"aprovar {a.ramo}")
     try:
         git("switch", MAIN)
         git("merge", "--ff-only", f"origin/{MAIN}")
-        m = git("merge", "--no-ff", f"origin/{a.ramo}", "-m", f"{ia}: aprovar {a.ramo}", check=False)
+        quem = ", ".join(sorted(revisores)) or "PAULO (autoaprovacao)"
+        m = git("merge", "--no-ff", f"origin/{a.ramo}", "-m",
+                f"{ia}: incorporar {a.ramo}\n\nProposto-por: {proponente}\nAprovado-por: {quem}\nExecutado-por: {ia}\n",
+                check=False)
         if m.returncode != 0:
             git("merge", "--abort", check=False)
             raise Erro(f"O ramo {a.ramo} conflita com a main. Nada foi alterado. Resolva pelo pull request:\n  {url_pr(a.ramo)}")
@@ -491,6 +528,8 @@ def cmd_verificar(_):
         for i, linha in enumerate(txt.splitlines(), 1):
             if any(rx.search(linha) for rx in SEGREDOS):
                 problemas.append(f"possivel segredo: {rel}:{i}")
+            if MOJIBAKE.search(linha):
+                problemas.append(f"acentos corrompidos (codificacao): {rel}:{i}")
     print("\n".join(problemas) if problemas else "OK: nenhum problema encontrado.")
     print(f"({len(problemas)} problema(s))")
     if problemas:
