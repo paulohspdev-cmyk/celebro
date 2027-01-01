@@ -330,21 +330,23 @@ def cmd_aprovar(a):
     ia = validar_ia(a.ia)
     if sujo():
         raise Erro("Ha alteracoes nao salvas; salve-as antes de aprovar.")
-    pegar_trava(ia, f"aprovar {a.ramo}")
     fetch()
-    autor = out("log", "-1", "--format=%s", f"origin/{a.ramo}").split(":")[0]
-    if autor.split("_")[0] == ia.split("_")[0] and not a.autoaprovar:
-        raise Erro(f"O ramo foi escrito por {autor}. A aprovacao deve ser de outra IA ou de Paulo (revisao cruzada).")
-    git("switch", MAIN)
-    git("merge", "--ff-only", f"origin/{MAIN}")
-    m = git("merge", "--no-ff", f"origin/{a.ramo}", "-m", f"{ia}: aprovar {a.ramo}", check=False)
-    if m.returncode != 0:
-        git("merge", "--abort", check=False)
+    autores = {s.split(":")[0].split("_")[0] for s in
+               out("log", "--format=%s", f"origin/{MAIN}..origin/{a.ramo}").splitlines() if s}
+    if ia.split("_")[0] in autores and not a.autoaprovar:
+        raise Erro(f"O ramo contem commits de {ia}. A aprovacao deve ser de outra IA ou de Paulo (revisao cruzada).")
+    pegar_trava(ia, f"aprovar {a.ramo}")
+    try:
+        git("switch", MAIN)
+        git("merge", "--ff-only", f"origin/{MAIN}")
+        m = git("merge", "--no-ff", f"origin/{a.ramo}", "-m", f"{ia}: aprovar {a.ramo}", check=False)
+        if m.returncode != 0:
+            git("merge", "--abort", check=False)
+            raise Erro(f"O ramo {a.ramo} conflita com a main. Nada foi alterado. Resolva pelo pull request:\n  {url_pr(a.ramo)}")
+        git("push", "origin", MAIN)
+        print(f"Aprovado e publicado: {out('log', '--oneline', '-1')}")
+    finally:
         soltar_trava(ia)
-        raise Erro(f"O ramo {a.ramo} conflita com a main. Nada foi alterado. Resolva pelo pull request:\n  {url_pr(a.ramo)}")
-    git("push", "origin", MAIN)
-    print(f"Aprovado e publicado: {out('log', '--oneline', '-1')}")
-    soltar_trava(ia)
     indexar(silencioso=True)
 
 
