@@ -14,6 +14,20 @@ revisado_por: []
 
 Fica **somente leitura** até Paulo aprovar cada lote. Baseline de integridade: `D:\celebro_infra\baselines\segundo_cerebro_antigo_*.txt`.
 
+## Execução — lote 1 (2027-01-01, CLAUDE, a pedido de Paulo)
+
+- Script: `10_INFRA/Scripts/migrar_segundo_cerebro.py`. Ele copia e nunca altera a origem. Casa as pastas com a taxonomia existente, pulando os níveis `FABRICANTES_*`, `FAMILIA_*` e `PLATAFORMAS_*`, aplicando aliases e Title_Case. Acrescenta `origem`, `migrado_em`, `maturidade: a_classificar` e `privado`.
+- Resultado: **505 notas copiadas** (wiki, projetos, decisões, ideias, lições e histórico). 11 índices antigos foram ignorados, porque os substituem [[Início]] e o painel Bases. 4 procedimentos do sistema antigo foram para `11_ARQUIVO/Obsoletos`.
+- **Privacidade:** 286 notas técnicas sem dado sensível podem ser publicadas. Ficam **somente locais**, em `.git/info/exclude` ou `.gitignore` e com `privado: true`:
+  - 84 notas de projetos ou contexto comercial, ou com IP, e-mail, CNPJ ou telefone;
+  - 135 notas técnicas que citam projetos de clientes.
+
+  Isso vale até o repositório ficar privado e as notas serem revisadas.
+- Links: `[[INICIO]]` virou [[Início]] e `[[CENTRAL_DAS_IAS]]` virou [[CAPACIDADES_DAS_IAS]]. Os caminhos antigos (`D:\EP_ACERVO_TECNICO`, `D:\Segundo_Cerebro_Repositorios`, `Documents\plc` e `racao`) foram reapontados para `D:\celebro_acervo`. Restam cerca de 84 links quebrados em notas públicas; eles apontam para sessões e relatórios antigos que não foram migrados (ver `celebro.py verificar`).
+- Manifesto com sha256 de cada origem: `D:\celebro_infra\migracao\manifesto_migracao_2027-01-01.csv` (local, porque contém nomes privados).
+- Material volumoso copiado para `D:\celebro_acervo` (ver [[ACERVO_LOCAL]]).
+- Próximo: Paulo torna o repositório privado; revisão das notas `a_classificar` por área (painel → "Migradas do Segundo Cérebro").
+
 ## Inventário (2027-01-01)
 
 | Pasta antiga | Arquivos | Tamanho | Destino proposto no Celebro | Observação |

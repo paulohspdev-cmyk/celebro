@@ -48,6 +48,7 @@ views:
       property: note.maturidade
       direction: ASC
     groupOrder:
+      - a_classificar
       - bruto
       - pesquisado
       - revisado
@@ -71,6 +72,27 @@ views:
       - tipo
       - autor
       - atualizado
+
+  - type: table
+    name: "Migradas do Segundo Cérebro (a classificar)"
+    filters: 'migrado_em && maturidade == "a_classificar"'
+    groupBy:
+      property: formula.area
+      direction: ASC
+    order:
+      - file.name
+      - tipo
+      - privado
+      - origem
+
+  - type: table
+    name: "Privadas (somente local)"
+    filters: 'privado == true'
+    order:
+      - file.name
+      - formula.area
+      - tipo
+      - origem
 
   - type: table
     name: "Equipamentos"

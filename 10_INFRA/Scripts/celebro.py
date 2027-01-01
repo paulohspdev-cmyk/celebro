@@ -528,7 +528,7 @@ def cmd_verificar(_):
         for i, linha in enumerate(txt.splitlines(), 1):
             if any(rx.search(linha) for rx in SEGREDOS):
                 problemas.append(f"possivel segredo: {rel}:{i}")
-            if MOJIBAKE.search(linha):
+            if MOJIBAKE.search(re.sub(r"`[^`]*`", "", linha)):
                 problemas.append(f"acentos corrompidos (codificacao): {rel}:{i}")
     print("\n".join(problemas) if problemas else "OK: nenhum problema encontrado.")
     print(f"({len(problemas)} problema(s))")

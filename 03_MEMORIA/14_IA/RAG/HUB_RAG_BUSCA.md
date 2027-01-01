@@ -1,0 +1,54 @@
+---
+tipo: hub
+area: ia
+dominio: "19_IA"
+migrado_de: "15_INTELIGENCIA_ARTIFICIAL/RAG_BUSCA"
+status: rascunho
+fonte:
+  - "estrutura de navegação criada em 2026-12-28; sem conteúdo técnico próprio"
+confianca: baixa
+criado: 2026-12-28
+atualizado: 2026-12-28
+tags:
+  - central_tecnica
+  - hub
+  - ia
+  - inteligencia_artificial
+origem: "Segundo_Cerebro/02_WIKI/20_CENTRAL_TECNICA/19_IA/RAG_BUSCA/HUB_RAG_BUSCA.md"
+migrado_em: 2027-01-01
+maturidade: a_classificar
+---
+
+# RAG e busca
+
+> [!info] Hub de navegação da Central técnica · **rascunho** · criado em 2026-12-28.
+> Organiza o assunto e aponta para as notas canônicas. **Não é documentação técnica validada**: fatos técnicos valem só onde houver fonte, nas notas linkadas.
+
+**Caminho:** Central técnica › [[HUB_IA_AGENTES|Inteligência artificial e agentes]] › RAG e busca
+
+## Escopo
+Recuperação de contexto para IAs: busca textual, índice/LLM Wiki e busca semântica como evolução opcional.
+
+## Subtemas a desenvolver
+- busca textual
+- índice e wiki
+- embeddings (opcional)
+- avaliação de busca
+
+## Relações com outros temas
+- [[HUB_MODELOS_LLM|Modelos e assistentes (LLM)]]
+
+## O que já existe no cofre
+- [[Metodologia LLM Wiki]]
+- [[PROC - Consulta (QUERY)]]
+
+## Fontes
+- **Presentes no cofre:** nenhuma específica.
+- **Pendentes:** documentação oficial (manuais, normas, notas de versão) a fornecer e ingerir. Ver *Fila de ingestão* e *Catálogo de fontes* nos mapas da Central técnica.
+
+## Lacunas
+- Conteúdo técnico só nas notas canônicas acima; o resto depende de fonte.
+
+## Classificação de validação
+- Esta página: estrutura de navegação, **sem conteúdo técnico validado** (confiança baixa).
+- Notas canônicas linkadas: valem a fonte e a confiança registradas em cada uma.
