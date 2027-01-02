@@ -39,7 +39,7 @@ MAIN = "main"
 LOCK_VALIDADE_H = 2
 IAS = ["CLAUDE", "CODEX", "CHATGPT", "CURSOR", "ANTIGRAVITY", "GROK", "MAESTRI", "PAULO"]
 MSG_RE = re.compile(r"^(%s): .+" % "|".join(IAS))  # origem exata, sem sufixos (revisao CODEX 2027-01-02)
-IGNORAR_DIRS = {".git", ".obsidian", ".trash", "node_modules"}
+IGNORAR_DIRS = {".git", ".obsidian", ".trash", "node_modules", ".venv", "venv", "__pycache__", "dist", "build"}
 SEGREDOS_CAT = [
     ("atribuicao de senha/token", re.compile(r"(?i)\b(senha|password|passwd|pwd|token|api[_-]?key|secret|client[_-]?secret|access[_-]?key|chave[_-]?api)\b\s*[:=]\s*['\"]?[^\s'\"]{6,}")),
     ("chave privada", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),

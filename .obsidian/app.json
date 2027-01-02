@@ -2,7 +2,8 @@
   "userIgnoreFilters": [
     "10_INFRA/Modelos/",
     "11_ARQUIVO/",
-    "10_INFRA/Temporarios/"
+    "10_INFRA/Temporarios/",
+    "PROJETOS/"
   ],
   "newFileLocation": "folder",
   "newFileFolderPath": "01_PERCEPCAO/Entrada",

@@ -42,7 +42,7 @@ def main():
     man.append(f"{sha(B/'repo.bundle')}  repo.bundle"); log("repo.bundle ok (" + git("rev-parse", "HEAD").strip()[:12] + ")")
     # 2. privado: tudo que existe no disco e o Git nao versiona (ignorados + nao rastreados), mais exclude local
     nv = [l for l in git("ls-files", "--others", "-z").split("\0") if l]           # inclui ignorados
-    itens = [(REPO/l, "cofre/" + l) for l in nv if (REPO/l).is_file()]
+    itens = [(REPO/l, "cofre/" + l) for l in nv if (REPO/l).is_file() and not l.startswith("PROJETOS/")]
     itens.append((REPO/".git/info/exclude", "git_info_exclude"))
     zipar(B/"privado.zip", itens, man, "privado.zip"); log(f"privado.zip ok ({len(itens)} arquivos)")
     # 3. infra
@@ -62,6 +62,12 @@ def main():
                         "/NFL", "/NDL", "/NP", f"/LOG:{B/'robocopy_acervo.log'}"], capture_output=True)
     if r.returncode >= 8: raise SystemExit(f"robocopy do acervo falhou (codigo {r.returncode}); veja {B/'robocopy_acervo.log'}")
     log(f"acervo_espelho atualizado (robocopy codigo {r.returncode}: <8 = sucesso)")
+    # 6. pasta PROJETOS (local, fora do Git): espelho aditivo sem pastas regeneraveis
+    r = subprocess.run(["robocopy", str(REPO/"PROJETOS"), str(DEST/"projetos_espelho"), "/E", "/COPY:DAT", "/DCOPY:DAT",
+                        "/R:1", "/W:1", "/MT:16", "/NFL", "/NDL", "/NP", "/XD", "node_modules", ".venv", "venv",
+                        "__pycache__", "dist", "build", f"/LOG:{B/'robocopy_projetos.log'}"], capture_output=True)
+    if r.returncode >= 8: raise SystemExit(f"robocopy de PROJETOS falhou (codigo {r.returncode})")
+    log(f"projetos_espelho atualizado (robocopy codigo {r.returncode})")
     (B/"MANIFESTO.sha256").write_text("\n".join(man) + "\n", encoding="utf-8")
     (B/"LEIA-ME.txt").write_text(__doc__ + f"\nGerado em {dt.datetime.now():%Y-%m-%d %H:%M:%S} (horario local).\n"
                                  "Restaurar: py D:\\celebro_infra\\backup\\restaurar_teste.py <esta pasta> [destino]\n", encoding="utf-8")

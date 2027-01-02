@@ -35,3 +35,7 @@ secrets*.*
 # Python
 __pycache__/
 *.pyc
+
+# Pasta de trabalho dos projetos (local; so o README vai para o GitHub)
+PROJETOS/*
+!PROJETOS/README.md
