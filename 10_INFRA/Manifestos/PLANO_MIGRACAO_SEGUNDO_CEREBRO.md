@@ -23,7 +23,7 @@ Fica **somente leitura** até Paulo aprovar cada lote. Baseline de integridade: 
   - 135 notas técnicas que citam projetos de clientes.
 
   Isso vale até o repositório ficar privado e as notas serem revisadas.
-- Links: `[[INICIO]]` virou [[Início]] e `[[CENTRAL_DAS_IAS]]` virou [[CAPACIDADES_DAS_IAS]]. Os caminhos antigos (`D:\EP_ACERVO_TECNICO`, `D:\Segundo_Cerebro_Repositorios`, `Documents\plc` e `racao`) foram reapontados para `D:\celebro_acervo`. Restam cerca de 84 links quebrados em notas públicas; eles apontam para sessões e relatórios antigos que não foram migrados (ver `celebro.py verificar`).
+- Links: `[[INICIO]]` virou [[Início]] e `[[CENTRAL_DAS_IAS]]` virou [[CAPACIDADES_DAS_IAS]]. Os caminhos antigos (`D:\EP_ACERVO_TECNICO`, `D:\Segundo_Cerebro_Repositorios`, `Documents\plc` e `racao`) foram reapontados para `D:\celebro_acervo`. Restavam cerca de 84 links quebrados em notas públicas, que apontavam para sessões e relatórios antigos não migrados. Em 2027-01-02 eles viraram referência explícita ao cofre antigo: 205 → 0 (ver [[HOMOLOGACAO_2027-01-02]], req. 12).
 - Manifesto com sha256 de cada origem: `D:\celebro_infra\migracao\manifesto_migracao_2027-01-01.csv` (local, porque contém nomes privados).
 - Material volumoso copiado para `D:\celebro_acervo` (ver [[ACERVO_LOCAL]]).
 - Próximo: Paulo torna o repositório privado; revisão das notas `a_classificar` por área (painel → "Migradas do Segundo Cérebro").

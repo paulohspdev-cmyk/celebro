@@ -2,7 +2,7 @@
 tipo: indice
 status: ativo
 maturidade: revisado
-atualizado: 2027-01-01
+atualizado: 2027-01-02
 autor: CLAUDE
 fontes: []
 revisado_por: []
@@ -35,3 +35,9 @@ O conhecimento extraído desse material fica **no cofre**, em notas com link par
 4. Não há backup Git do acervo: ele é uma cópia da origem (ver [[PLANO_MIGRACAO_SEGUNDO_CEREBRO]]). Backup externo é pendência de Paulo.
 
 **Não copiados** (permanecem na pasta de origem): backups antigos (`Backup_EP_EXECUTOR`, `Backup_Segundo_Cerebro`), repositório piloto descartável (`EP_MAESTRI_PILOTO*`), pastas vazias (`AnyDesk`, `Codex`, `Captures`), executável avulso (`webplugin.exe`) e atalho `.lnk`.
+
+## Histórico do cofre antigo (2027-01-02)
+- `D:\celebro_acervo\Historico\Segundo_Cerebro`: cópia integral do cofre antigo, com `.git` (10 560 arquivos, SHA-256 0 divergências). Os links "cofre antigo, não migrado" das notas migradas passam a valer para esta cópia.
+- Saídas da ração (V404C, V405, UX_UI) e documentos avulsos copiados para `PROJETOS\SISTEMA_DE_RACAO` (566 arquivos, SHA-256 0 divergências).
+- Resumo: `D:\celebro_infra\migracao\sha256\RESUMO_historico_2027-01-02.txt`.
+- A pasta `D:\Celebro todo desorganizado…` fica liberada para exclusão por Paulo.

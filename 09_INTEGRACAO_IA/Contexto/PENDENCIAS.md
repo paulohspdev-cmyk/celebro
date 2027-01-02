@@ -16,7 +16,9 @@ autor: CLAUDE
 - [ ] Depois do repositório privado: revisar e publicar as 219 notas só locais (painel → "Privadas").
 - [ ] Revisar as notas `a_classificar` por área e definir a maturidade.
 - [x] Backup integral no disco D (risco do mesmo disco aceito por Paulo em 2027-01-02) — [[ESTRATEGIA_BACKUP]].
-- [ ] Decidir se a pasta desorganizada pode ser arquivada (tudo útil já foi copiado; backups antigos ficaram nela).
+- [x] Pasta desorganizada liberada para exclusão: cofre antigo em `celebro_acervo\Historico`, saídas da ração em `PROJETOS` (SHA-256 OK, 2027-01-02).
+- [ ] Migrar por revisão a `02_WIKI/20_CENTRAL_TECNICA` (373 arquivos) e o histórico `07_INTEGRACAO_IA/MAESTRI` do cofre antigo.
+- [ ] Repontar o executor ep-ia-bridge (ChatGPT) de `D:\Segundo_Cerebro` para `D:\celebro` (recria `D:\Segundo_Cerebro` e `D:\Backup_EP_EXECUTOR`).
 - [ ] Atualizar o instalador do Obsidian (1.15.1 → atual).
 
 ## Infraestrutura
