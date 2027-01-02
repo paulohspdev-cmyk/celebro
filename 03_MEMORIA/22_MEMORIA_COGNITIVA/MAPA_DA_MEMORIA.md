@@ -91,7 +91,7 @@ Onde colocar cada material pedido:
 
 ## Cores do gráfico
 
-Configurado em `.obsidian/graph.json` (a primeira regra que casar define a cor; arquivo e modelos ficam fora do gráfico).
+Configurado em `.obsidian/graph.json` (a primeira regra que casar define a cor). O filtro do gráfico exclui `10_INFRA/Modelos`, `10_INFRA/Manifestos` e `11_ARQUIVO`, oculta notas órfãs e links sem destino.
 
 | Cor | Grupo | Pastas |
 |---|---|---|

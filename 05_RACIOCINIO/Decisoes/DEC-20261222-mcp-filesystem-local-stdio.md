@@ -13,7 +13,7 @@ migrado_em: 2027-01-01
 maturidade: a_classificar
 ---
 
-> [!note] Atualizada em 2027-01-02: o mesmo servidor (stdio, `--confine-roots`) agora aponta para `D:\celebro` (+ `D:\celebro_acervo` só leitura), com `.git`, `.obsidian`, `10_INFRA` e `11_ARQUIVO` só leitura. Ver [[ARQUITETURA]].
+> [!note] Atualizada em 2027-01-02: o mesmo servidor (stdio, `--confine-roots`) agora aponta para `D:\celebro` (+ `D:\celebro_acervo` só leitura), com `.git`, `.obsidian`, `10_INFRA` e `11_ARQUIVO` só leitura. Fonte da configuração (comentada): `C:\Users\paulo\AppData\Local\segundo-cerebro-mcp\segundo-cerebro-mcp.cmd`; teste: `D:\celebro_infra\testes\mcp_smoke.py`. Ver também [[ARQUITETURA]].
 
 # DEC-20261222-mcp-filesystem-local-stdio
 

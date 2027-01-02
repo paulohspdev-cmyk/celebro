@@ -58,7 +58,9 @@ PRIVADO_RE = re.compile(r"\A---\n(?:.*\n)*?privado:\s*(true|sim|yes)\s*\n(?:.*\n
 PRIVADO_CAMINHO = re.compile(r"^06_CRIACAO/Projetos_Ativos/[^/]+/")
 PROTEGIDO_MAIN = ("03_MEMORIA/",)  # conhecimento tecnico: so entra na main por ramo de revisao (merge)
 
-MOJIBAKE = re.compile(r"[a-z](§§|×)[a-z]|Ã[£§©¡³ª­]|Ã\x83|â€")
+# §§ entre letras (ç/ã corrompidos) em qualquer caixa; × so quando seguido de minuscula (c×digo, C×digo = ó corrompido),
+# para nao acusar multiplicacao entre variaveis/siglas (A×B, NFC×NFD). Limite conhecido: C×DIGO todo em maiusculas.
+MOJIBAKE = re.compile(r"[A-Za-z]§§[A-Za-z]|[A-Za-z]×[a-z]|Ã[£§©¡³ª­]|Ã\x83|â€")
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
