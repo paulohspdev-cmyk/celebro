@@ -43,7 +43,7 @@ Assistentes usados pelo Paulo: ChatGPT (Web/Desktop), Claude Code, Codex, Gemini
 - [[HUB_RAG_BUSCA|RAG e busca]]
 
 ## O que já existe no cofre
-- [[STATUS_INTEGRACOES]]
+- STATUS_INTEGRACOES (cofre antigo, não migrado: `07_INTEGRACAO_IA/00_CENTRAL/STATUS_INTEGRACOES.md`)
 - [[CAPACIDADES_DAS_IAS]]
 
 ## Fontes

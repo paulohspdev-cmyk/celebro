@@ -21,4 +21,4 @@ maturidade: a_classificar
 - A credencial é uma chave restrita (Tunnels Read + Use), guardada com DPAPI fora do cofre. O túnel inicia no logon por tarefa agendada.
 - Nenhuma cobrança foi autorizada.
 
-Detalhes: [[ARQUITETURA_MCP]] · Teste: [[TESTE_CHATGPT_WEB]] · Registro mestre: [[DECISOES]]
+Detalhes: ARQUITETURA_MCP (cofre antigo, não migrado: `07_INTEGRACAO_IA/00_CENTRAL/ARQUITETURA_MCP.md`) · Teste: TESTE_CHATGPT_WEB (cofre antigo, não migrado: `07_INTEGRACAO_IA/06_COMPARTILHADO/TESTE_CHATGPT_WEB.md`) · Registro mestre: [[DECISOES]]

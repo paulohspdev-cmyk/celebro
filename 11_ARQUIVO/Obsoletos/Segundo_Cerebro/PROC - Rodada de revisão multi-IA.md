@@ -1,6 +1,8 @@
 ---
 tipo: procedimento
-status: vigente
+status: obsoleto
+arquivado_em: 2027-01-02
+substituido_por: "AGENTS.md §3 (revisão cruzada por ramo + parecer vinculado ao hash)"
 area: segundo_cerebro
 versao: 1.0
 atualizado: 2026-12-28
@@ -16,6 +18,9 @@ origem: "Segundo_Cerebro/02_WIKI/08_PROCEDIMENTOS/PROC - Rodada de revisão mult
 migrado_em: 2027-01-01
 maturidade: a_classificar
 ---
+
+> [!warning] Arquivado em 2027-01-02 (CLAUDE, revisão da migração)
+> Procedimento do cofre antigo (`D:\Segundo_Cerebro`, pastas `07_INTEGRACAO_IA/09_AUDITORIAS`). No Celebro a revisão cruzada segue [[AGENTS]] §3. Mantido para histórico.
 
 # PROC - Rodada de revisão multi-IA
 
@@ -37,7 +42,7 @@ Uma rodada é o ciclo em que **várias IAs revisam o mesmo trabalho, de forma in
 3. **Formato do achado** (tabela): ID, arquivo e linha, tipo (`bug`, `lacuna`, `sem_fonte`, `contradicao`, `seguranca`, `usabilidade`), gravidade (`critica`, `alta`, `media`, `baixa`), evidência (o que viu), correção sugerida.
 4. **Consolidação:** o executor junta os relatórios em `CONSOLIDACAO.md`. Achado visto por 2 ou mais revisores é **forte**; achado de 1 só é conferido pelo executor antes de propor.
 5. **Aprovação:** o Paulo aprova ou recusa cada correção. Só então o executor aplica, com backup.
-6. **Fechamento:** erros viram `ERR - ...`, receitas sobem de nível quando cabível, linha em [[AUDITORIAS]], sessão registrada.
+6. **Fechamento:** erros viram `ERR - ...`, receitas sobem de nível quando cabível, linha em AUDITORIAS (cofre antigo, não migrado: `07_INTEGRACAO_IA/09_AUDITORIAS/AUDITORIAS.md`), sessão registrada.
 
 ## Regras de segurança dos revisores
 - Só leitura no cofre, exceto o próprio relatório.
@@ -53,4 +58,4 @@ Uma rodada é o ciclo em que **várias IAs revisam o mesmo trabalho, de forma in
 Achados por gravidade; achados fortes (2+ revisores); corrigidos e aprovados; recusados; erros repetidos (meta: zero).
 
 ## Relacionados
-[[PROC - Playbook IA implementar sem errar]] · [[AUDITORIAS]] · [[HUB_RECEITAS]]
+[[PROC - Playbook IA implementar sem errar]] · AUDITORIAS (cofre antigo, não migrado: `07_INTEGRACAO_IA/09_AUDITORIAS/AUDITORIAS.md`) · [[HUB_RECEITAS]]

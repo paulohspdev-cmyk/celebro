@@ -58,7 +58,7 @@ PRIVADO_RE = re.compile(r"\A---\n(?:.*\n)*?privado:\s*(true|sim|yes)\s*\n(?:.*\n
 PRIVADO_CAMINHO = re.compile(r"^06_CRIACAO/Projetos_Ativos/[^/]+/")
 PROTEGIDO_MAIN = ("03_MEMORIA/",)  # conhecimento tecnico: so entra na main por ramo de revisao (merge)
 
-MOJIBAKE = re.compile(r"[a-zA-Z](§§|×)[a-zA-Z]|Ã[£§©¡³ª­]|Ã\x83|â€")
+MOJIBAKE = re.compile(r"[a-z](§§|×)[a-z]|Ã[£§©¡³ª­]|Ã\x83|â€")
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")

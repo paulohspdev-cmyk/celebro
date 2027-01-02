@@ -27,7 +27,7 @@ maturidade: a_classificar
 **Caminho:** Central técnica › [[HUB_GESTAO_NEGOCIOS|Gestão e negócios]] › Clientes e fornecedores
 
 ## Escopo
-Entidades com que o Paulo trabalha. Notas existentes: [[EMPRESAS]], [[CLIENTES]], [[FORNECEDORES]] (Kinco Automation e Pextron).
+Entidades com que o Paulo trabalha. Notas existentes: EMPRESAS (cofre antigo, não migrado: `02_WIKI/02_EMPRESAS/EMPRESAS.md`), CLIENTES (cofre antigo, não migrado: `02_WIKI/03_CLIENTES/CLIENTES.md`), FORNECEDORES (cofre antigo, não migrado: `02_WIKI/04_FORNECEDORES/FORNECEDORES.md`) (Kinco Automation e Pextron).
 
 ## Subtemas a desenvolver
 - cadastro sem dados sensíveis
@@ -38,9 +38,9 @@ Entidades com que o Paulo trabalha. Notas existentes: [[EMPRESAS]], [[CLIENTES]]
 - [[HUB_FABRICANTES_AUTOMACAO|Fabricantes de automação (CLP/IHM)]]
 
 ## O que já existe no cofre
-- [[EMPRESAS]]
-- [[CLIENTES]]
-- [[FORNECEDORES]]
+- EMPRESAS (cofre antigo, não migrado: `02_WIKI/02_EMPRESAS/EMPRESAS.md`)
+- CLIENTES (cofre antigo, não migrado: `02_WIKI/03_CLIENTES/CLIENTES.md`)
+- FORNECEDORES (cofre antigo, não migrado: `02_WIKI/04_FORNECEDORES/FORNECEDORES.md`)
 - [[Kinco Automation]]
 - [[Pextron]]
 

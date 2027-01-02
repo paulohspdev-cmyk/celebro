@@ -2,7 +2,7 @@
 tipo: decisao
 data: 2026-12-22
 projeto: SEGUNDO_CEREBRO
-status: vigente
+status: vigente_atualizada
 decidido_por: Paulo
 registrado_por: CLAUDE
 tags:
@@ -13,6 +13,8 @@ migrado_em: 2027-01-01
 maturidade: a_classificar
 ---
 
+> [!note] Atualizada em 2027-01-02: o mesmo servidor (stdio, `--confine-roots`) agora aponta para `D:\celebro` (+ `D:\celebro_acervo` só leitura), com `.git`, `.obsidian`, `10_INFRA` e `11_ARQUIVO` só leitura. Ver [[ARQUITETURA]].
+
 # DEC-20261222-mcp-filesystem-local-stdio
 
 ## Decisão
@@ -21,4 +23,4 @@ maturidade: a_classificar
 - O MCP complementa o acesso direto e as instruções globais, sem substituí-los.
 - ChatGPT Web: ver [[DEC-20261222-chatgpt-web-secure-mcp-tunnel]]. Endpoint HTTPS público está descartado.
 
-Detalhes: [[ARQUITETURA_MCP]] · Registro mestre: [[DECISOES]]
+Detalhes: ARQUITETURA_MCP (cofre antigo, não migrado: `07_INTEGRACAO_IA/00_CENTRAL/ARQUITETURA_MCP.md`) · Registro mestre: [[DECISOES]]

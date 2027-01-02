@@ -3,8 +3,8 @@ tipo: erro_solucao
 status: resolvido
 atualizado: 2026-12-28
 fonte:
-  - "[[PILOTO_FLUXO_COMPLETO_2026-12-28]]"
-  - "[[TESTES_EP_MAESTRI_1_0]]"
+  - "PILOTO_FLUXO_COMPLETO_2026-12-28 (cofre antigo, não migrado: `07_INTEGRACAO_IA/MAESTRI/08_TESTES_E_EVIDENCIAS/PILOTO_FLUXO_COMPLETO_2026-12-28.md`)"
+  - "TESTES_EP_MAESTRI_1_0 (cofre antigo, não migrado: `07_INTEGRACAO_IA/MAESTRI/08_TESTES_E_EVIDENCIAS/TESTES_EP_MAESTRI_1_0.md`)"
 confianca: alta
 tags:
   - maestri
@@ -24,4 +24,4 @@ maturidade: a_classificar
 - **Tecnologia e versão:** Codex CLI 0.179.0 (GPT-6.2 Sol / 6.3 Astra), Maestri 0.35.7.
 - **Descoberto por:** CLAUDE (agente de configuração) com o CLAUDE_MAESTRO, em 2026-12-28.
 
-Relacionado: [[PROTOCOLO_COMUNICACAO_EP_MAESTRI]]
+Relacionado: PROTOCOLO_COMUNICACAO_EP_MAESTRI (cofre antigo, não migrado: `07_INTEGRACAO_IA/MAESTRI/05_COMUNICACAO/PROTOCOLO_COMUNICACAO_EP_MAESTRI.md`)

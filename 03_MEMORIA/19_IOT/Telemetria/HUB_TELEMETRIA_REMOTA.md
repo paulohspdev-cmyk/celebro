@@ -55,7 +55,7 @@ Monitoramento de ativos distantes (grupos geradores, elevatórias, poços): meio
 - [[HUB_WIFI_RADIO_ENLACES|Wi-Fi, rádio e enlaces]]
 
 ## O que já existe no cofre
-- [[2026-12-24_0502_CHATGPT_WEB_RC_Geradores_complemento_sessoes_Rapid_e_falha_IBCom]]
+- 2026-12-24_0502_CHATGPT_WEB_RC_Geradores_complemento_sessoes_Rapid_e_falha_IBCom (cofre antigo, não migrado: `07_INTEGRACAO_IA/10_HISTORICO/2026-12-24_0502_CHATGPT_WEB_RC_Geradores_complemento_sessoes_Rapid_e_falha_IBCom.md`)
 
 ## Fontes
 - **Presentes no cofre:** nenhuma específica.

@@ -88,3 +88,23 @@ Onde colocar cada material pedido:
 | Unidade real instalada (nº de série, local, projeto) | `03_MEMORIA/19_AMBIENTE_REAL/<categoria>/`, com link para o modelo |
 
 **Sem duplicação:** o conhecimento do *modelo* fica uma vez só, na pasta do fabricante. Projetos, experiências e equipamentos reais **apontam** para ele com `[[link]]`.
+
+## Cores do gráfico
+
+Configurado em `.obsidian/graph.json` (a primeira regra que casar define a cor; arquivo e modelos ficam fora do gráfico).
+
+| Cor | Grupo | Pastas |
+|---|---|---|
+| `#E8590C` | CLP, IHM e SCADA | `03_MEMORIA/06_AUTOMACAO/CLP`, `03_MEMORIA/06_AUTOMACAO/IHM`, `03_MEMORIA/06_AUTOMACAO/SCADA`, `03_MEMORIA/06_AUTOMACAO/DCS` |
+| `#FCC419` | Automação industrial | `03_MEMORIA/06_AUTOMACAO`, `03_MEMORIA/08_COMUNICACAO`, `03_MEMORIA/10_MECANICA`, `03_MEMORIA/11_MAQUINAS`, `03_MEMORIA/16_ENGENHARIA` |
+| `#FFF3BF` | Geração de energia | `03_MEMORIA/07_GERACAO` |
+| `#94D82D` | Eletrônica e elétrica | `03_MEMORIA/03_ELETRONICA`, `03_MEMORIA/05_ELETRICA` |
+| `#2F9E44` | Arduino, Raspberry Pi e embarcados | `03_MEMORIA/04_EMBARCADOS`, `03_MEMORIA/19_IOT` |
+| `#339AF0` | Programação | `03_MEMORIA/02_PROGRAMACAO`, `03_MEMORIA/13_DADOS` |
+| `#22B8CF` | Redes e telecomunicações | `03_MEMORIA/09_REDES_TELECOM` |
+| `#5C7CFA` | Servidores e virtualização | `03_MEMORIA/12_COMPUTACAO` |
+| `#E03131` | Segurança da informação | `03_MEMORIA/15_CIBERSEGURANCA_DEFENSIVA` |
+| `#BE4BDB` | Inteligência artificial | `03_MEMORIA/14_IA`, `03_MEMORIA/20_TECNOLOGIAS_EMERGENTES` |
+| `#F06595` | Projetos | `06_CRIACAO`, `03_MEMORIA/17_EXPERIENCIAS`, `03_MEMORIA/19_AMBIENTE_REAL` |
+| `#A47148` | Aprendizado contínuo | `01_PERCEPCAO`, `02_ATENCAO`, `04_APRENDIZADO`, `05_RACIOCINIO`, `07_EXPERIMENTACAO`, `03_MEMORIA/01_FUNDAMENTOS`, `03_MEMORIA/18_PROCEDIMENTOS` |
+| `#868E96` | Sistema do Celebro (IAs, infra, metacognição) | `00_INICIO`, `08_METACOGNICAO`, `09_INTEGRACAO_IA`, `10_INFRA`, `03_MEMORIA/22_MEMORIA_COGNITIVA`, `03_MEMORIA/21_INTERACAO_HUMANO_COMPUTADOR` |

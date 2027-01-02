@@ -19,7 +19,7 @@ maturidade: a_classificar
    - links quebrados: crie a página ou corrija o link;
    - órfãs: ligue-as a um hub ou ao [[index]];
    - duplicidades: funda as notas e arquive a sobra em `10_ARQUIVO`;
-   - contradições: vá até [[CONFLITOS]];
+   - contradições: vá até CONFLITOS (cofre antigo, não migrado: `07_INTEGRACAO_IA/11_CONFLITOS/CONFLITOS.md`);
    - páginas sem fonte: busque a fonte ou marque como inferência.
 3. Registre no [[log]]: `## [AAAA-MM-DD] lint | <resumo>`.
 

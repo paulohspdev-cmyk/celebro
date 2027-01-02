@@ -41,7 +41,7 @@ Instruções embutidas (prompt injection), privacidade, credenciais, limites de 
 - [[HUB_CIBERSEGURANCA|Cibersegurança IT/OT (defensiva)]]
 
 ## O que já existe no cofre
-- [[EXECUTOR]]
+- EXECUTOR (cofre antigo, não migrado: `07_INTEGRACAO_IA/12_ORQUESTRADOR/EXECUTOR.md`)
 
 ## Fontes
 - **Presentes no cofre:** nenhuma específica.

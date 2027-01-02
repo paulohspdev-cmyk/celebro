@@ -55,5 +55,5 @@ Os nomes dos arquivos seguem a árvore do manual oficial (`capítulo__seção__p
 
 ## Usada em
 - [[RECEITA - MikroTik RouterOS 7 roteador de escritório do zero]]
-- [[PLANO_LAB_MIKROTIK_CHR]]
+- PLANO_LAB_MIKROTIK_CHR (cofre antigo, não migrado: `04_SAIDA/EP_LAB_MIKROTIK_CHR_20261228/PLANO_LAB_MIKROTIK_CHR.md`)
 - [[HUB_ROUTEROS]]
