@@ -1,16 +1,14 @@
 filters:
   and:
-    - 'file.ext == "md"'
-    - 'tipo'
-    - 'tipo != "indice"'
+    - file.ext == "md"
+    - tipo
+    - tipo != "indice"
     - not:
-        - 'file.inFolder("10_INFRA/Modelos")'
-        - 'file.inFolder("11_ARQUIVO")'
-
+        - file.inFolder("10_INFRA/Modelos")
+        - file.inFolder("11_ARQUIVO")
 formulas:
-  dias_sem_revisao: 'if(atualizado, (today() - date(atualizado)).days, "")'
-  area: 'file.path.split("/")[0]'
-
+  dias_sem_revisao: if(atualizado, (today() - date(atualizado)).days, "")
+  area: file.path.split("/")[0]
 properties:
   note.tipo:
     displayName: Tipo
@@ -23,17 +21,12 @@ properties:
   note.atualizado:
     displayName: Atualizado
   formula.dias_sem_revisao:
-    displayName: "Dias sem revisão"
+    displayName: Dias sem revisão
   formula.area:
     displayName: Área
-
 views:
   - type: table
-    name: "Recentes"
-    limit: 50
-    sort:
-      - property: file.mtime
-        direction: DESC
+    name: Recentes
     order:
       - file.name
       - formula.area
@@ -41,11 +34,14 @@ views:
       - maturidade
       - autor
       - file.mtime
-
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 50
   - type: kanban
-    name: "Por maturidade"
+    name: Por maturidade
     groupBy:
-      property: note.maturidade
+      property: maturidade
       direction: ASC
     groupOrder:
       - a_classificar
@@ -54,28 +50,26 @@ views:
       - revisado
       - testado
       - homologado
-      - null
+      - 
     order:
       - file.name
       - tipo
       - autor
-
   - type: table
-    name: "Aguardando revisão"
+    name: Aguardando revisão
     filters:
       or:
-        - 'maturidade == "pesquisado"'
-        - 'maturidade == "bruto"'
-        - 'tipo == "revisao" && status == "aberta"'
+        - maturidade == "pesquisado"
+        - maturidade == "bruto"
+        - tipo == "revisao" && status == "aberta"
     order:
       - file.name
       - tipo
       - autor
       - atualizado
-
   - type: table
-    name: "Migradas do Segundo Cérebro (a classificar)"
-    filters: 'migrado_em && maturidade == "a_classificar"'
+    name: Migradas do Segundo Cérebro (a classificar)
+    filters: migrado_em && maturidade == "a_classificar"
     groupBy:
       property: formula.area
       direction: ASC
@@ -84,21 +78,19 @@ views:
       - tipo
       - privado
       - origem
-
   - type: table
-    name: "Privadas (somente local)"
-    filters: 'privado == true'
+    name: Privadas (somente local)
+    filters: privado == true
     order:
       - file.name
       - formula.area
       - tipo
       - origem
-
   - type: table
-    name: "Equipamentos"
-    filters: 'tipo == "equipamento"'
+    name: Equipamentos
+    filters: tipo == "equipamento"
     groupBy:
-      property: note.fabricante
+      property: fabricante
       direction: ASC
     order:
       - file.name
@@ -106,37 +98,31 @@ views:
       - modelo
       - maturidade
       - versao_aplicavel
-
   - type: table
-    name: "Erros e soluções"
-    filters: 'tipo == "erro_solucao"'
+    name: Erros e soluções
+    filters: tipo == "erro_solucao"
     order:
       - file.name
       - equipamento
       - maturidade
       - atualizado
-
   - type: table
-    name: "Possivelmente desatualizadas"
-    filters: 'formula.dias_sem_revisao != "" && formula.dias_sem_revisao > 365'
-    sort:
-      - property: formula.dias_sem_revisao
-        direction: DESC
+    name: Possivelmente desatualizadas
+    filters: formula.dias_sem_revisao != "" && formula.dias_sem_revisao > 365
     order:
       - file.name
       - formula.area
       - atualizado
       - formula.dias_sem_revisao
-
+    sort:
+      - property: formula.dias_sem_revisao
+        direction: DESC
   - type: table
-    name: "Sessões e transferências das IAs"
+    name: Sessões e transferências das IAs
     filters:
       or:
-        - 'tipo == "sessao_ia"'
-        - 'tipo == "transferencia"'
-    sort:
-      - property: file.mtime
-        direction: DESC
+        - tipo == "sessao_ia"
+        - tipo == "transferencia"
     order:
       - file.name
       - tipo
@@ -144,3 +130,6 @@ views:
       - de
       - para
       - status
+    sort:
+      - property: file.mtime
+        direction: DESC

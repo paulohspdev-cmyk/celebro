@@ -15,6 +15,17 @@
     {
       "type": "file",
       "ctime": 0,
+      "path": "00_INICIO/Catálogo Técnico.base",
+      "title": "Catálogo Técnico"
+    },
+    {
+      "type": "graph",
+      "ctime": 0,
+      "title": "Gráfico por áreas"
+    },
+    {
+      "type": "file",
+      "ctime": 0,
       "path": "AGENTS.md",
       "title": "Protocolo das IAs"
     },

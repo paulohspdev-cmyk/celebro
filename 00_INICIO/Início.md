@@ -17,6 +17,8 @@ Memória tecnológica compartilhada entre o Paulo e as IAs. Clique em uma área 
 ## Acesso rápido
 
 - 📊 [[Painel do Conhecimento.base|Painel do Conhecimento]]: recentes, maturidade, revisão, equipamentos, erros, desatualizadas
+- 🧭 [[Catálogo Técnico.base|Catálogo Técnico]]: navegue por área, tecnologia, fabricante, modelo, linguagem, protocolo e hubs
+- 🕸️ Gráfico: as cores seguem as áreas tecnológicas (legenda em [[MAPA_DA_MEMORIA#Cores do gráfico]]); use o **gráfico local** (Ctrl+P → "Abrir gráfico local") para ver só a vizinhança de uma nota
 - 🤝 [[AGENTS|Protocolo das IAs]] · [[CAPACIDADES_DAS_IAS|Capacidades das IAs]] · [[ARQUITETURA|Arquitetura]]
 - 🧭 [[MAPA_DA_MEMORIA|Mapa da memória]]: onde guardar cada coisa
 - 📌 [[ESTADO_ATUAL|Estado atual]] · [[PENDENCIAS|Pendências]] · [[DECISOES|Decisões]] · [[ULTIMA_SESSAO|Última sessão]]

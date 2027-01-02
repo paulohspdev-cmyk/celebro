@@ -1,5 +1,114 @@
 {
-  "search": "-path:10_INFRA/Modelos -path:11_ARQUIVO",
+  "collapse-filter": true,
+  "search": "-path:10_INFRA/Modelos -path:11_ARQUIVO -path:10_INFRA/Manifestos",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
   "showOrphans": false,
-  "showTags": false
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:\"03_MEMORIA/06_AUTOMACAO/CLP\" OR path:\"03_MEMORIA/06_AUTOMACAO/IHM\" OR path:\"03_MEMORIA/06_AUTOMACAO/SCADA\" OR path:\"03_MEMORIA/06_AUTOMACAO/DCS\"",
+      "color": {
+        "a": 1,
+        "rgb": 15227148
+      }
+    },
+    {
+      "query": "path:\"03_MEMORIA/06_AUTOMACAO\" OR path:\"03_MEMORIA/08_COMUNICACAO\" OR path:\"03_MEMORIA/10_MECANICA\" OR path:\"03_MEMORIA/11_MAQUINAS\" OR path:\"03_MEMORIA/16_ENGENHARIA\"",
+      "color": {
+        "a": 1,
+        "rgb": 16565273
+      }
+    },
+    {
+      "query": "path:\"03_MEMORIA/07_GERACAO\"",
+      "color": {
+        "a": 1,
+        "rgb": 16774079
+      }
+    },
+    {
+      "query": "path:\"03_MEMORIA/03_ELETRONICA\" OR path:\"03_MEMORIA/05_ELETRICA\"",
+      "color": {
+        "a": 1,
+        "rgb": 9754669
+      }
+    },
+    {
+      "query": "path:\"03_MEMORIA/04_EMBARCADOS\" OR path:\"03_MEMORIA/19_IOT\"",
+      "color": {
+        "a": 1,
+        "rgb": 3120708
+      }
+    },
+    {
+      "query": "path:\"03_MEMORIA/02_PROGRAMACAO\" OR path:\"03_MEMORIA/13_DADOS\"",
+      "color": {
+        "a": 1,
+        "rgb": 3382000
+      }
+    },
+    {
+      "query": "path:\"03_MEMORIA/09_REDES_TELECOM\"",
+      "color": {
+        "a": 1,
+        "rgb": 2275535
+      }
+    },
+    {
+      "query": "path:\"03_MEMORIA/12_COMPUTACAO\"",
+      "color": {
+        "a": 1,
+        "rgb": 6061306
+      }
+    },
+    {
+      "query": "path:\"03_MEMORIA/15_CIBERSEGURANCA_DEFENSIVA\"",
+      "color": {
+        "a": 1,
+        "rgb": 14692657
+      }
+    },
+    {
+      "query": "path:\"03_MEMORIA/14_IA\" OR path:\"03_MEMORIA/20_TECNOLOGIAS_EMERGENTES\"",
+      "color": {
+        "a": 1,
+        "rgb": 12471259
+      }
+    },
+    {
+      "query": "path:\"06_CRIACAO\" OR path:\"03_MEMORIA/17_EXPERIENCIAS\" OR path:\"03_MEMORIA/19_AMBIENTE_REAL\"",
+      "color": {
+        "a": 1,
+        "rgb": 15754645
+      }
+    },
+    {
+      "query": "path:\"01_PERCEPCAO\" OR path:\"02_ATENCAO\" OR path:\"04_APRENDIZADO\" OR path:\"05_RACIOCINIO\" OR path:\"07_EXPERIMENTACAO\" OR path:\"03_MEMORIA/01_FUNDAMENTOS\" OR path:\"03_MEMORIA/18_PROCEDIMENTOS\"",
+      "color": {
+        "a": 1,
+        "rgb": 10776904
+      }
+    },
+    {
+      "query": "path:\"00_INICIO\" OR path:\"08_METACOGNICAO\" OR path:\"09_INTEGRACAO_IA\" OR path:\"10_INFRA\" OR path:\"03_MEMORIA/22_MEMORIA_COGNITIVA\" OR path:\"03_MEMORIA/21_INTERACAO_HUMANO_COMPUTADOR\"",
+      "color": {
+        "a": 1,
+        "rgb": 8818326
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": false,
+  "textFadeMultiplier": -0.6,
+  "nodeSizeMultiplier": 1.3,
+  "lineSizeMultiplier": 0.5,
+  "collapse-forces": false,
+  "centerStrength": 0.45,
+  "repelStrength": 14,
+  "linkStrength": 0.7,
+  "linkDistance": 90,
+  "scale": 0.14,
+  "close": true
 }

@@ -24,6 +24,7 @@ import datetime as dt
 import json
 import os
 import re
+import secrets
 import socket
 import sqlite3
 import subprocess
@@ -37,16 +38,25 @@ DB = INFRA / "indice" / "celebro_fts.db"
 MAIN = "main"
 LOCK_VALIDADE_H = 2
 IAS = ["CLAUDE", "CODEX", "CHATGPT", "CURSOR", "ANTIGRAVITY", "GROK", "MAESTRI", "PAULO"]
-MSG_RE = re.compile(r"^(%s)[A-Z0-9_]*: .+" % "|".join(IAS))
+MSG_RE = re.compile(r"^(%s): .+" % "|".join(IAS))  # origem exata, sem sufixos (revisao CODEX 2027-01-02)
 IGNORAR_DIRS = {".git", ".obsidian", ".trash", "node_modules"}
-SEGREDOS = [
-    re.compile(r"(?i)\b(senha|password|passwd|pwd|token|api[_-]?key|secret|client[_-]?secret)\b\s*[:=]\s*['\"]?[^\s'\"]{6,}"),
-    re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
-    re.compile(r"\bghp_[A-Za-z0-9]{30,}\b|\bgithub_pat_[A-Za-z0-9_]{40,}\b"),
-    re.compile(r"\bsk-(ant-)?[A-Za-z0-9_-]{20,}\b"),
-    re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
-    re.compile(r"\bxox[abp]-[A-Za-z0-9-]{10,}\b"),
+SEGREDOS_CAT = [
+    ("atribuicao de senha/token", re.compile(r"(?i)\b(senha|password|passwd|pwd|token|api[_-]?key|secret|client[_-]?secret|access[_-]?key|chave[_-]?api)\b\s*[:=]\s*['\"]?[^\s'\"]{6,}")),
+    ("chave privada", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+    ("token GitHub", re.compile(r"\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b|\bgithub_pat_[A-Za-z0-9_]{40,}\b")),
+    ("chave OpenAI/Anthropic", re.compile(r"\bsk-(ant-|proj-)?[A-Za-z0-9_-]{20,}\b")),
+    ("chave AWS", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+    ("token Slack", re.compile(r"\bxox[abprs]-[A-Za-z0-9-]{10,}\b")),
+    ("chave Google", re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b")),
+    ("JWT", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}")),
+    ("credencial em URL", re.compile(r"\b[a-z][a-z0-9+.-]*://[^/\s:@]+:[^/\s:@]{4,}@")),
+    ("token Bearer", re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._~+/-]{20,}")),
+    ("string de conexao Azure", re.compile(r"(?i)\b(AccountKey|SharedAccessKey)=[A-Za-z0-9+/=]{20,}")),
 ]
+SEGREDOS = [rx for _, rx in SEGREDOS_CAT]
+PRIVADO_RE = re.compile(r"\A---\n(?:.*\n)*?privado:\s*(true|sim|yes)\s*\n(?:.*\n)*?---", re.I)
+PRIVADO_CAMINHO = re.compile(r"^06_CRIACAO/Projetos_Ativos/[^/]+/")
+PROTEGIDO_MAIN = ("03_MEMORIA/",)  # conhecimento tecnico: so entra na main por ramo de revisao (merge)
 
 MOJIBAKE = re.compile(r"[a-zA-Z](§§|×)[a-zA-Z]|Ã[£§©¡³ª­]|Ã\x83|â€")
 
@@ -109,41 +119,112 @@ def url_pr(ramo: str) -> str:
 
 
 def validar_ia(ia: str) -> str:
-    ia = ia.upper()
-    if not any(ia == x or ia.startswith(x + "_") for x in IAS):
-        raise Erro(f"IA desconhecida: {ia}. Use uma de: {', '.join(IAS)} (pode ter sufixo, ex. CLAUDE_MAESTRO)")
+    ia = ia.strip().upper()
+    if ia not in IAS:
+        raise Erro(f"IA desconhecida: {ia}. Use exatamente uma de: {', '.join(IAS)}")
     return ia
 
 
+def origem_de(assunto: str) -> str | None:
+    """Origem declarada no titulo do commit (exata) ou None."""
+    m = MSG_RE.match(assunto)
+    return m.group(1) if m else None
+
+
 # ----------------------------------------------------------------------------- trava
+# Trava local por maquina (revisao CODEX 2027-01-02): criacao atomica (O_EXCL), id de sessao, renovacao a cada
+# comando, expiracao contada da ultima renovacao, trava corrompida BLOQUEIA (nao e tratada como vencida) e
+# tomada de trava vencida por renomeacao atomica com conferencia da sessao. Entre maquinas, a protecao e o Git:
+# pull so fast-forward, rebase abortado em conflito e ramo conflito/* publicado (nada e sobrescrito).
+def _agora() -> str:
+    return dt.datetime.now().isoformat(timespec="seconds")
+
+
 def ler_trava() -> dict | None:
-    if not LOCK.exists():
+    try:
+        txt = LOCK.read_text(encoding="utf-8")
+    except FileNotFoundError:
         return None
     try:
-        return json.loads(LOCK.read_text(encoding="utf-8"))
+        t = json.loads(txt)
+        if not isinstance(t, dict) or "ia" not in t:
+            raise ValueError
+        return t
     except Exception:
-        return {"ia": "?", "inicio": "?"}
+        return {"ia": "?", "inicio": "?", "corrompida": True}
 
 
 def trava_vencida(t: dict) -> bool:
+    if t.get("corrompida"):
+        return False  # corrompida bloqueia ate 'liberar --forcar' autorizado por Paulo
     try:
-        ini = dt.datetime.fromisoformat(t["inicio"])
+        ref = dt.datetime.fromisoformat(t.get("renovada") or t["inicio"])
     except Exception:
-        return True
-    return dt.datetime.now() - ini > dt.timedelta(hours=LOCK_VALIDADE_H)
+        return False
+    return dt.datetime.now() - ref > dt.timedelta(hours=LOCK_VALIDADE_H)
+
+
+def _gravar_atomico(dados: dict):
+    tmp = LOCK.with_name(f"{LOCK.name}.{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(dados, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, LOCK)
+
+
+def _criar_exclusivo(dados: dict) -> bool:
+    try:
+        fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        return False
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(json.dumps(dados, ensure_ascii=False))
+    return True
 
 
 def pegar_trava(ia: str, tarefa: str = ""):
     LOCK.parent.mkdir(parents=True, exist_ok=True)
-    t = ler_trava()
-    if t and t.get("ia") != ia and not trava_vencida(t):
-        raise Erro(f"Escrita travada por {t.get('ia')} desde {t.get('inicio')} ({t.get('tarefa', '')}). "
-                   f"Aguarde ou peca a {t.get('ia')} para rodar 'liberar'. Trava vence em {LOCK_VALIDADE_H} h.")
-    if t and t.get("ia") != ia:
-        print(f"[aviso] trava vencida de {t.get('ia')} ({t.get('inicio')}) assumida por {ia}.")
-    LOCK.write_text(json.dumps({"ia": ia, "inicio": dt.datetime.now().isoformat(timespec="seconds"),
-                                "host": socket.gethostname(), "pid": os.getpid(), "tarefa": tarefa},
-                               ensure_ascii=False), encoding="utf-8")
+    novo = {"ia": ia, "sessao": secrets.token_hex(8), "inicio": _agora(), "renovada": _agora(),
+            "host": socket.gethostname(), "pid": os.getpid(), "tarefa": tarefa}
+    for _ in range(3):
+        if _criar_exclusivo(novo):
+            return
+        t = ler_trava()
+        if t is None:
+            continue
+        if t.get("corrompida"):
+            raise Erro(f"Trava corrompida em {LOCK}. Nada foi alterado. Confira se outra IA esta escrevendo e "
+                       f"so entao rode 'liberar --forcar' com autorizacao de Paulo.")
+        if t.get("ia") == ia and not trava_vencida(t):
+            t["renovada"] = _agora()
+            if tarefa:
+                t["tarefa"] = tarefa
+            _gravar_atomico(t)
+            return
+        if not trava_vencida(t):
+            raise Erro(f"Escrita travada por {t.get('ia')} (sessao {t.get('sessao', '?')}, {t.get('host', '?')}) desde "
+                       f"{t.get('inicio')} ({t.get('tarefa', '')}). Aguarde ou peca a {t.get('ia')} para rodar 'liberar'. "
+                       f"A trava vence {LOCK_VALIDADE_H} h apos a ultima renovacao ({t.get('renovada', t.get('inicio'))}).")
+        vencida = LOCK.with_name(f"{LOCK.name}.vencida-{dt.datetime.now():%Y%m%d%H%M%S}-{os.getpid()}")
+        try:
+            os.rename(LOCK, vencida)
+        except FileNotFoundError:
+            continue
+        tomada = ler_json(vencida)
+        if tomada.get("sessao") != t.get("sessao"):  # outro processo trocou a trava entre a leitura e a renomeacao
+            try:
+                os.rename(vencida, LOCK)
+            except OSError:
+                pass
+            raise Erro("Concorrencia na tomada da trava vencida; tente de novo.")
+        print(f"[aviso] trava vencida de {t.get('ia')} ({t.get('renovada', t.get('inicio'))}) assumida por {ia}; "
+              f"registro guardado em {vencida.name}.")
+    raise Erro("Nao consegui obter a trava de escrita (concorrencia); tente de novo.")
+
+
+def ler_json(p: Path) -> dict:
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
 
 
 def soltar_trava(ia: str, forcar=False):
@@ -152,36 +233,110 @@ def soltar_trava(ia: str, forcar=False):
         return
     if t.get("ia") != ia and not forcar:
         raise Erro(f"A trava pertence a {t.get('ia')}; use --forcar somente com autorizacao de Paulo.")
+    if forcar and t.get("ia") != ia:
+        arq = LOCK.with_name(f"{LOCK.name}.forcada-{dt.datetime.now():%Y%m%d%H%M%S}")
+        os.replace(LOCK, arq)
+        print(f"[aviso] trava de {t.get('ia')} removida a forca por {ia}; registro em {arq.name}.")
+        return
     LOCK.unlink(missing_ok=True)
 
 
 def exigir_trava(ia: str):
-    t = ler_trava()
-    if not t or t.get("ia") != ia or trava_vencida(t):
-        pegar_trava(ia)
+    pegar_trava(ia)  # cria, ou renova se ja for desta IA
 
 
 # ----------------------------------------------------------------------------- seguranca
-def verificar_segredos_staged() -> list[str]:
-    diff = git("diff", "--cached", "-U0", "--no-color").stdout
-    achados, arq = [], "?"
+def categoria_segredo(linha: str) -> str | None:
+    for nome, rx in SEGREDOS_CAT:
+        if rx.search(linha):
+            return nome
+    return None
+
+
+def segredos_no_diff(diff: str) -> list[str]:
+    """Achados mascarados (caminho:linha - categoria). Nunca imprime o valor."""
+    achados, arq, n = [], "?", 0
     for linha in diff.splitlines():
         if linha.startswith("+++ "):
             arq = linha[6:] if linha.startswith("+++ b/") else linha[4:]
+        elif linha.startswith("@@"):
+            m = re.search(r"\+(\d+)", linha)
+            n = int(m.group(1)) if m else 0
         elif linha.startswith("+") and not linha.startswith("+++"):
-            for rx in SEGREDOS:
-                if rx.search(linha):
-                    achados.append(f"{arq}: {linha[1:80].strip()}")
-                    break
+            cat = categoria_segredo(linha[1:])
+            if cat:
+                achados.append(f"{arq}:{n} - {cat} (valor ocultado)")
+            n += 1
     return achados
 
 
+def verificar_segredos_staged() -> list[str]:
+    return segredos_no_diff(git("diff", "--cached", "-U0", "--no-color").stdout)
+
+
+def privados_em(arquivos: list[str], ref: str) -> list[str]:
+    """Arquivos que nao podem ser publicados: pasta de projetos de clientes ou frontmatter privado: true."""
+    ruins = []
+    for f in arquivos:
+        if PRIVADO_CAMINHO.match(f):
+            ruins.append(f"{f} (pasta de projeto privada)")
+            continue
+        if f.endswith(".md"):
+            txt = git("show", f"{ref}{f}", check=False).stdout[:4000]
+            if PRIVADO_RE.search(txt.replace("\r\n", "\n")):
+                ruins.append(f"{f} (privado: true)")
+    return ruins
+
+
 def cmd_hook_pre_commit(_):
+    erros = []
     achados = verificar_segredos_staged()
     if achados:
-        print("BLOQUEADO: possivel segredo/credencial no commit. Remova antes de versionar:", file=sys.stderr)
-        for a in achados[:20]:
-            print("  - " + a, file=sys.stderr)
+        erros.append("possivel segredo/credencial (remova antes de versionar):")
+        erros += ["  - " + x for x in achados[:20]]
+    staged = [l for l in git("diff", "--cached", "--name-only", "--diff-filter=ACMR").stdout.splitlines() if l]
+    priv = privados_em(staged, ":")
+    if priv:
+        erros.append("arquivo privado no commit (o repositorio pode ser publico):")
+        erros += ["  - " + x for x in priv[:20]]
+    if ramo_atual() == MAIN:
+        prot = [f for f in git("diff", "--cached", "--name-only").stdout.splitlines() if f.startswith(PROTEGIDO_MAIN)]
+        if prot:
+            erros.append("conhecimento tecnico (03_MEMORIA) nao entra direto na main: use 'celebro.py revisao' "
+                         "e a revisao cruzada (AGENTS.md sec. 3). Arquivos:")
+            erros += ["  - " + x for x in prot[:20]]
+    if erros:
+        print("BLOQUEADO pelo Celebro:\n" + "\n".join(erros), file=sys.stderr)
+        sys.exit(1)
+
+
+def cmd_hook_pre_push(_):
+    """Confere os commits que vao para o GitHub: segredos, arquivos privados e origem declarada."""
+    zero = "0" * 40
+    erros = []
+    for linha in sys.stdin.read().splitlines():
+        partes = linha.split()
+        if len(partes) != 4:
+            continue
+        _, local_sha, remoto_ref, remoto_sha = partes
+        if local_sha == zero:
+            erros.append(f"exclusao de ramo remoto {remoto_ref} recusada pelo Celebro (faca pelo GitHub, se Paulo autorizar).")
+            continue
+        base = remoto_sha if remoto_sha != zero else f"origin/{MAIN}"
+        if git("cat-file", "-e", base, check=False).returncode != 0:
+            base = f"origin/{MAIN}"
+        faixa = f"{base}..{local_sha}"
+        for c in out("rev-list", "--no-merges", "--format=%H %s", faixa).splitlines():
+            if c.startswith("commit "):
+                continue
+            h, _, assunto = c.partition(" ")
+            if not origem_de(assunto) and not assunto.startswith(("Merge ", "Revert ")):
+                erros.append(f"commit {h[:10]} sem origem valida: {assunto[:60]!r}")
+        erros += ["segredo: " + x for x in segredos_no_diff(git("diff", "-U0", "--no-color", base, local_sha).stdout)]
+        mudados = [f for f in git("diff", "--name-only", "--diff-filter=ACMR", base, local_sha).stdout.splitlines() if f]
+        erros += ["privado: " + x for x in privados_em(mudados, f"{local_sha}:")]
+    if erros:
+        print("PUSH BLOQUEADO pelo Celebro:\n  - " + "\n  - ".join(erros[:30]), file=sys.stderr)
         sys.exit(1)
 
 
@@ -263,7 +418,10 @@ def sincronizar_e_publicar(ia: str) -> bool:
         if at:
             reb = git("rebase", f"origin/{r}", check=False)
             if reb.returncode != 0:
-                git("rebase", "--abort", check=False)
+                ab = git("rebase", "--abort", check=False)
+                if ab.returncode != 0 or em_operacao():
+                    raise Erro("O rebase falhou e o 'rebase --abort' tambem falhou. NAO continue: rode 'git status', "
+                               "guarde o estado e avise Paulo. Nada foi publicado.")
                 ts = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
                 ramo_c = f"conflito/{ia}-{ts}"
                 git("branch", ramo_c)
@@ -295,8 +453,13 @@ def cmd_salvar(a):
         if achados:
             git("reset", "-q", "--", *caminhos)  # apenas tira do stage; arquivos intactos
             raise Erro("Possivel segredo detectado; nada foi commitado:\n  " + "\n  ".join(achados[:20]))
-        msg = a.mensagem if MSG_RE.match(a.mensagem) else f"{ia}: {a.mensagem}"
-        corpo = f"{msg}\n\nOrigem-IA: {ia}\nMaquina: {socket.gethostname()}\n"
+        decl = origem_de(a.mensagem)
+        if decl and decl != ia:
+            git("reset", "-q", "--", *caminhos)
+            raise Erro(f"A mensagem declara origem {decl}, mas --ia e {ia}. Nada foi commitado.")
+        msg = a.mensagem if decl else f"{ia}: {a.mensagem}"
+        t = ler_trava() or {}
+        corpo = f"{msg}\n\nOrigem-IA: {ia}\nSessao: {t.get('sessao', '?')}\nMaquina: {socket.gethostname()}\n"
         p =subprocess.run(["git", "-C", str(REPO), "commit", "-q", "-F", "-"], input=corpo, text=True,
                            encoding="utf-8", capture_output=True)
         if p.returncode != 0:
@@ -331,56 +494,85 @@ def cmd_revisao(a):
 REVISOES = "09_INTEGRACAO_IA/Revisoes_Cruzadas/"
 
 
-def analisar_revisao(ramo: str) -> tuple[str, set[str]]:
-    """Proponente = origem do primeiro commit do ramo. Revisores validos = quem commitou (com a propria
-    origem) um parecer 'aprovado' em Revisoes_Cruzadas, com revisor diferente do proponente."""
-    raiz = lambda x: x.split("_")[0]
-    commits = out("log", "--reverse", "--format=%H %s", f"origin/{MAIN}..origin/{ramo}").splitlines()
+def frontmatter(txt: str) -> dict:
+    m = re.match(r"\A---\r?\n(.*?)\r?\n---", txt, re.S)
+    d = {}
+    for l in (m.group(1).splitlines() if m else []):
+        k, sep, v = l.partition(":")
+        if sep and not l.startswith((" ", "\t", "-")):
+            d[k.strip()] = v.strip().strip("'\"")
+    return d
+
+
+def arquivos_do_commit(h: str) -> list[str]:
+    return [f for f in out("diff-tree", "--no-commit-id", "--name-only", "-r", h).splitlines() if f]
+
+
+def analisar_revisao(ramo: str, sha: str) -> tuple[str, set[str], str]:
+    """Regras (revisao CODEX 2027-01-02):
+    - proponente = origem exata do 1o commit do ramo;
+    - alvo = ULTIMO commit do ramo que altera algo fora de Revisoes_Cruzadas (o conteudo revisado);
+    - parecer valido = arquivo em Revisoes_Cruzadas, commitado DEPOIS do alvo por origem != proponente, com
+      frontmatter exato: revisor == origem do commit, parecer == aprovado, commit_revisado == hash do alvo
+      (>= 12 caracteres) e ramo == nome do ramo; o arquivo nao pode ter sido alterado depois por outro commit.
+    Qualquer mudanca de conteudo depois do parecer muda o alvo e invalida a aprovacao."""
+    commits = [l.split(" ", 1) for l in out("log", "--reverse", "--no-merges", "--format=%H %s",
+                                             f"origin/{MAIN}..{sha}").splitlines()]
     if not commits:
         raise Erro(f"O ramo {ramo} nao tem commits novos em relacao a {MAIN}.")
-    proponente = commits[0].split(" ", 1)[1].split(":")[0]
+    proponente = origem_de(commits[0][1])
+    if not proponente:
+        raise Erro(f"O primeiro commit do ramo nao declara origem valida: {commits[0][1]!r}")
+    conteudo = [i for i, (h, _) in enumerate(commits) if any(not f.startswith(REVISOES) for f in arquivos_do_commit(h))]
+    if not conteudo:
+        raise Erro(f"O ramo {ramo} so tem pareceres, nenhum conteudo para incorporar.")
+    i_alvo = conteudo[-1]
+    alvo = commits[i_alvo][0]
     revisores = set()
-    for linha in commits:
-        h, assunto = linha.split(" ", 1)
-        origem = assunto.split(":")[0]
-        if raiz(origem) == raiz(proponente):
+    for h, assunto in commits[i_alvo + 1:]:
+        origem = origem_de(assunto)
+        if not origem or origem == proponente:
             continue
-        arquivos = out("diff-tree", "--no-commit-id", "--name-only", "-r", h).splitlines()
-        for f in arquivos:
-            if not f.startswith(REVISOES):
-                continue
-            txt = git("show", f"origin/{ramo}:{f}", check=False).stdout
-            rev = re.search(r"^revisor:\s*(\S+)", txt, re.M)
-            par = re.search(r"^parecer:\s*(.+)$", txt, re.M)
-            if rev and par and par.group(1).strip().lower().startswith("aprovado") \
-                    and raiz(rev.group(1).upper()) == raiz(origem) and raiz(origem) != raiz(proponente):
+        for f in arquivos_do_commit(h):
+            txt = git("show", f"{h}:{f}", check=False).stdout
+            fm = frontmatter(txt)
+            cr = fm.get("commit_revisado", "")
+            if (fm.get("parecer", "").lower() == "aprovado" and fm.get("revisor", "").upper() == origem
+                    and len(cr) >= 12 and alvo.startswith(cr.lower()) and fm.get("ramo") == ramo
+                    and git("show", f"{sha}:{f}", check=False).stdout == txt):
                 revisores.add(origem)
-    return proponente, revisores
+    return proponente, revisores, alvo
 
 
 def cmd_aprovar(a):
     ia = validar_ia(a.ia)
     if sujo():
         raise Erro("Ha alteracoes nao salvas; salve-as antes de aprovar.")
-    fetch()
-    proponente, revisores = analisar_revisao(a.ramo)
-    raiz = lambda x: x.split("_")[0]
-    if not a.autoaprovar:
-        if not revisores:
-            raise Erro(f"O ramo {a.ramo} nao tem parecer 'aprovado' em {REVISOES} feito e commitado por "
-                       f"uma IA diferente de {proponente}. Revisao cruzada obrigatoria.")
-    pegar_trava(ia, f"aprovar {a.ramo}")
+    pegar_trava(ia, f"aprovar {a.ramo}")  # trava ANTES de validar: o que foi validado e o que e incorporado
     try:
+        fetch()
+        sha = out("rev-parse", f"origin/{a.ramo}")
+        proponente, revisores, alvo = analisar_revisao(a.ramo, sha)
+        if not revisores:
+            raise Erro(f"O ramo {a.ramo} nao tem parecer valido em {REVISOES}: precisa de 'parecer: aprovado', "
+                       f"'revisor' = origem do commit (diferente de {proponente}), 'ramo: {a.ramo}' e "
+                       f"'commit_revisado: {alvo[:12]}' (ultimo commit de conteudo). Se o conteudo mudou depois do "
+                       f"parecer, e preciso novo parecer. Paulo pode aprovar pelo pull request no GitHub.")
         git("switch", MAIN)
         git("merge", "--ff-only", f"origin/{MAIN}")
-        quem = ", ".join(sorted(revisores)) or "PAULO (autoaprovacao)"
-        m = git("merge", "--no-ff", f"origin/{a.ramo}", "-m",
-                f"{ia}: incorporar {a.ramo}\n\nProposto-por: {proponente}\nAprovado-por: {quem}\nExecutado-por: {ia}\n",
-                check=False)
+        quem = ", ".join(sorted(revisores))
+        m = git("merge", "--no-ff", sha, "-m",
+                f"{ia}: incorporar {a.ramo}\n\nProposto-por: {proponente}\nAprovado-por: {quem}\n"
+                f"Commit-revisado: {alvo}\nCommit-incorporado: {sha}\nExecutado-por: {ia}\n", check=False)
         if m.returncode != 0:
-            git("merge", "--abort", check=False)
+            ab = git("merge", "--abort", check=False)
+            if ab.returncode != 0 or em_operacao():
+                raise Erro("Merge falhou e 'merge --abort' tambem. NAO continue; rode 'git status' e avise Paulo.")
             raise Erro(f"O ramo {a.ramo} conflita com a main. Nada foi alterado. Resolva pelo pull request:\n  {url_pr(a.ramo)}")
-        git("push", "origin", MAIN)
+        p = git("push", "origin", MAIN, check=False)
+        if p.returncode != 0:
+            raise Erro(f"Merge feito localmente mas o push falhou (nada foi perdido; a main local esta a frente). "
+                       f"Rode 'celebro.py status' e tente 'salvar' de novo. Detalhe:\n{(p.stderr or p.stdout).strip()}")
         print(f"Aprovado e publicado: {out('log', '--oneline', '-1')}")
     finally:
         soltar_trava(ia)
@@ -528,8 +720,9 @@ def cmd_verificar(_):
             if base not in nomes and base + ".md" not in nomes and Path(base).stem not in nomes:
                 problemas.append(f"link quebrado: {rel} -> [[{alvo}]]")
         for i, linha in enumerate(txt.splitlines(), 1):
-            if any(rx.search(linha) for rx in SEGREDOS):
-                problemas.append(f"possivel segredo: {rel}:{i}")
+            cat = categoria_segredo(linha)
+            if cat:
+                problemas.append(f"possivel segredo: {rel}:{i} - {cat}")
             if MOJIBAKE.search(re.sub(r"`[^`]*`", "", linha)):
                 problemas.append(f"acentos corrompidos (codificacao): {rel}:{i}")
     print("\n".join(problemas) if problemas else "OK: nenhum problema encontrado.")
@@ -562,7 +755,6 @@ def main(argv=None):
 
     p = sp.add_parser("aprovar", help="revisor incorpora um ramo de revisao na main")
     p.add_argument("--ia", required=True); p.add_argument("--ramo", required=True)
-    p.add_argument("--autoaprovar", action="store_true", help="somente Paulo")
     p.set_defaults(f=cmd_aprovar)
 
     p = sp.add_parser("liberar", help="libera a trava de escrita")
@@ -590,6 +782,7 @@ def main(argv=None):
     sp.add_parser("verificar", help="frontmatter, links quebrados e segredos").set_defaults(f=cmd_verificar)
     sp.add_parser("_pre-commit").set_defaults(f=cmd_hook_pre_commit)
     p = sp.add_parser("_commit-msg"); p.add_argument("arquivo"); p.set_defaults(f=cmd_hook_commit_msg)
+    sp.add_parser("_pre-push").set_defaults(f=cmd_hook_pre_push)
 
     a = ap.parse_args(argv)
     try:

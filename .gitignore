@@ -31,3 +31,7 @@ secrets*.*
 # Projetos de clientes e contexto comercial: somente local enquanto o repositorio for publico.
 # Remover esta regra apenas depois que o repositorio estiver PRIVADO (decisao de Paulo).
 06_CRIACAO/Projetos_Ativos/*/
+
+# Python
+__pycache__/
+*.pyc

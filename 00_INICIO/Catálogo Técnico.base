@@ -1,0 +1,95 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("03_MEMORIA")
+formulas:
+  area: file.path.split("/")[1]
+  tema: if(file.path.split("/").length > 3, file.path.split("/")[2], "")
+  subtema: if(file.path.split("/").length > 4, file.path.split("/")[3], "")
+  modelo_na_pasta: file.path.contains("/Modelos/")
+properties:
+  formula.area:
+    displayName: Área
+  formula.tema:
+    displayName: Tecnologia
+  formula.subtema:
+    displayName: Fabricante / subtema
+  note.fabricante:
+    displayName: Fabricante
+  note.modelo:
+    displayName: Modelo
+  note.maturidade:
+    displayName: Maturidade
+views:
+  - type: table
+    name: Por tecnologia
+    groupBy:
+      property: formula.area
+      direction: ASC
+    order:
+      - file.name
+      - formula.tema
+      - formula.subtema
+      - maturidade
+    sort:
+      - property: formula.tema
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Fabricantes e modelos
+    filters:
+      or:
+        - fabricante
+        - modelo
+        - formula.modelo_na_pasta
+        - file.path.contains("Fabricantes")
+        - file.name.startsWith("HUB_FABRICANTE")
+    groupBy:
+      property: formula.tema
+      direction: ASC
+    order:
+      - file.name
+      - formula.subtema
+      - fabricante
+      - modelo
+      - maturidade
+  - type: table
+    name: Linguagens e programação
+    filters:
+      or:
+        - file.path.contains("Linguagens")
+        - file.inFolder("03_MEMORIA/02_PROGRAMACAO")
+        - file.inFolder("03_MEMORIA/06_AUTOMACAO/CLP")
+    groupBy:
+      property: formula.tema
+      direction: ASC
+    order:
+      - file.name
+      - formula.subtema
+      - maturidade
+  - type: table
+    name: Protocolos e redes
+    filters:
+      or:
+        - file.inFolder("03_MEMORIA/08_COMUNICACAO")
+        - file.inFolder("03_MEMORIA/09_REDES_TELECOM")
+        - file.inFolder("03_MEMORIA/06_AUTOMACAO/Redes_Industriais")
+    groupBy:
+      property: formula.tema
+      direction: ASC
+    order:
+      - file.name
+      - formula.area
+      - maturidade
+  - type: table
+    name: Hubs (pontos de entrada)
+    filters:
+      and:
+        - file.name.startsWith("HUB_")
+    groupBy:
+      property: formula.area
+      direction: ASC
+    order:
+      - file.name
+      - formula.tema
