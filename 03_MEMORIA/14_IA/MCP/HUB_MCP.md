@@ -41,7 +41,7 @@ Protocolo que conecta IAs a ferramentas e dados; no cofre, servidor filesystem l
 - [[HUB_JAVASCRIPT_TYPESCRIPT|JavaScript e TypeScript]]
 
 ## O que já existe no cofre
-- [[ARQUITETURA_MCP]]
+- ARQUITETURA_MCP (cofre antigo, não migrado: `07_INTEGRACAO_IA/00_CENTRAL/ARQUITETURA_MCP.md`)
 - [[DEC-20261222-mcp-filesystem-local-stdio]]
 - [[DEC-20261222-chatgpt-web-secure-mcp-tunnel]]
 

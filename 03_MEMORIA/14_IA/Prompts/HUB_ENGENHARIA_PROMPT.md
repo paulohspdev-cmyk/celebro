@@ -40,7 +40,7 @@ Instruções permanentes, contexto, formato de saída e critérios de aceite par
 
 ## O que já existe no cofre
 - [[PROTOCOLO_GLOBAL_IAS]]
-- [[REGRAS_UNIVERSAIS]]
+- REGRAS_UNIVERSAIS (cofre antigo, não migrado: `07_INTEGRACAO_IA/00_CENTRAL/REGRAS_UNIVERSAIS.md`)
 
 ## Fontes
 - **Presentes no cofre:** nenhuma específica.

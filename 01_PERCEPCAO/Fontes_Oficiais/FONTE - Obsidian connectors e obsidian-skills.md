@@ -24,4 +24,4 @@ Documentação oficial das integrações Obsidian ↔ IAs e das skills (MIT).
 - **Outros agentes:** `npx skills add https://github.com/obsidianmd/obsidian-skills`.
 - **Obsidian CLI:** requer o instalador 1.12 ou superior. Ative em Configurações → Geral → Interface de linha de comando.
 
-Páginas afetadas: [[CAPACIDADES_DAS_IAS]] · [[STATUS_INTEGRACOES]].
+Páginas afetadas: [[CAPACIDADES_DAS_IAS]] · STATUS_INTEGRACOES (cofre antigo, não migrado: `07_INTEGRACAO_IA/00_CENTRAL/STATUS_INTEGRACOES.md`).

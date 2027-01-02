@@ -38,8 +38,8 @@ Entrada para a documentação de fabricantes. O acervo real e a fila de ingestã
 - [[HUB_PADROES_DOCUMENTACAO|Padrões de documentação]]
 
 ## O que já existe no cofre
-- [[BIBLIOTECA]]
-- [[FONTES]]
+- BIBLIOTECA (cofre antigo, não migrado: `06_BIBLIOTECA/BIBLIOTECA.md`)
+- FONTES (cofre antigo, não migrado: `02_WIKI/09_FONTES/FONTES.md`)
 
 ## Fontes
 - **Presentes no cofre:** nenhuma específica.

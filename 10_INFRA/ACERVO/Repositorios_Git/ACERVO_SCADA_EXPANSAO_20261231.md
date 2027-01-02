@@ -26,7 +26,7 @@ maturidade: a_classificar
 
 Pedido do Paulo (via ChatGPT, tarefa `tx_20261231_073356_df5359`): acrescentar ao acervo os SCADA e as ferramentas citados na conversa, priorizando código-fonte público oficial, sem duplicar clones.
 
-> [!warning] **Nada foi baixado nesta tarefa.** Faltaram a autorização local de rede e o escopo de escrita em `D:/celebro_acervo/Codigo_Referencia/EP_ACERVO_TECNICO`. O manifesto, a fila e o script estão prontos em `04_SAIDA/EP_ACERVO_SCADA_EXPANSAO_20261231/` (veja o [[LEIA_ME_AUTORIZACAO_E_EXECUCAO]], que traz a instrução exata de autorização).
+> [!warning] **Nada foi baixado nesta tarefa.** Faltaram a autorização local de rede e o escopo de escrita em `D:/celebro_acervo/Codigo_Referencia/EP_ACERVO_TECNICO`. O manifesto, a fila e o script estão prontos em `04_SAIDA/EP_ACERVO_SCADA_EXPANSAO_20261231/` (veja o LEIA_ME_AUTORIZACAO_E_EXECUCAO (cofre antigo, não migrado: `04_SAIDA/EP_ACERVO_SCADA_EXPANSAO_20261231/LEIA_ME_AUTORIZACAO_E_EXECUCAO.md`), que traz a instrução exata de autorização).
 
 ## O que já estava no acervo (não duplicar)
 Os 31 clones de 2026-12-28 continuam íntegros: HEAD igual ao inventário, sem `index.lock` e sem processo git ativo. Dos itens pedidos, **8 já existem**, e a licença foi conferida no arquivo LICENSE do commit local:

@@ -27,7 +27,7 @@ maturidade: a_classificar
 **Caminho:** Central técnica › [[HUB_GESTAO_NEGOCIOS|Gestão e negócios]] › Propostas e orçamentos
 
 ## Escopo
-Elaboração de propostas técnicas e comerciais. Estrutura existente: [[ORCAMENTOS]] (sem orçamentos registrados ainda).
+Elaboração de propostas técnicas e comerciais. Estrutura existente: ORCAMENTOS (cofre antigo, não migrado: `03_PROJETOS/00_ORCAMENTOS/ORCAMENTOS.md`) (sem orçamentos registrados ainda).
 
 ## Subtemas a desenvolver
 - escopo
@@ -39,7 +39,7 @@ Elaboração de propostas técnicas e comerciais. Estrutura existente: [[ORCAMEN
 - [[HUB_CUSTOS_COMPRAS|Custos e compras]]
 
 ## O que já existe no cofre
-- [[ORCAMENTOS]]
+- ORCAMENTOS (cofre antigo, não migrado: `03_PROJETOS/00_ORCAMENTOS/ORCAMENTOS.md`)
 
 ## Fontes
 - **Presentes no cofre:** nenhuma específica.
