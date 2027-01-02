@@ -410,6 +410,48 @@ def cmd_iniciar(a):
     indexar(silencioso=True)
 
 
+def cmd_sincronizar(a):
+    """Incorpora alteracoes feitas no GitHub (ChatGPT, outra maquina, pull request) com seguranca:
+    so na main, so fast-forward, so com arvore limpa e sem trava de escrita ativa. Nunca faz merge/rebase."""
+    log = INFRA / "logs" / "sincronizar.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    def registrar(msg):
+        linha = f"{_agora()} {msg}"
+        print(linha)
+        with open(log, "a", encoding="utf-8") as f:
+            f.write(linha + "\n")
+    fetch()
+    r = ramo_atual()
+    fr, at = divergencia(MAIN)
+    if not at:
+        if not a.silencioso:
+            registrar(f"sem novidades no GitHub (main a frente: {fr})")
+        return
+    novos = out("log", "--format=%h %s", f"{MAIN}..origin/{MAIN}").splitlines()
+    t = ler_trava()
+    motivo = None
+    if r != MAIN:
+        motivo = f"ramo atual e {r}"
+    elif em_operacao():
+        motivo = "operacao git em andamento"
+    elif t and not trava_vencida(t):
+        motivo = f"trava ativa de {t.get('ia')} (sessao {t.get('sessao', '?')})"
+    elif sujo():
+        motivo = "ha alteracoes locais nao salvas"
+    elif fr:
+        motivo = f"main local tem {fr} commit(s) nao publicados (divergencia)"
+    if motivo:
+        registrar(f"{at} commit(s) novos no GitHub NAO incorporados: {motivo}. Rode 'celebro.py iniciar' quando puder.")
+        for l in novos[:10]:
+            registrar(f"   remoto: {l}")
+        return
+    git("merge", "--ff-only", f"origin/{MAIN}")
+    indexar(silencioso=True)
+    registrar(f"incorporados {at} commit(s) do GitHub por fast-forward:")
+    for l in novos[:20]:
+        registrar(f"   {l}")
+
+
 def sincronizar_e_publicar(ia: str) -> bool:
     """Integra commits remotos sem perda e publica. Retorna False se caiu em conflito."""
     r = ramo_atual()
@@ -808,6 +850,9 @@ def main(argv=None):
     p.add_argument("caminhos", nargs="*"); p.add_argument("--local", action="store_true")
     p.add_argument("--manter-trava", action="store_true")
     p.set_defaults(f=cmd_salvar)
+
+    p = sp.add_parser("sincronizar", help="incorpora alteracoes do GitHub com seguranca (ff-only, sem trava, arvore limpa)")
+    p.add_argument("--silencioso", action="store_true"); p.set_defaults(f=cmd_sincronizar)
 
     p = sp.add_parser("revisao", help="cria ramo revisao/<IA>/<nome> para pull request")
     p.add_argument("--ia", required=True); p.add_argument("--nome", required=True)
