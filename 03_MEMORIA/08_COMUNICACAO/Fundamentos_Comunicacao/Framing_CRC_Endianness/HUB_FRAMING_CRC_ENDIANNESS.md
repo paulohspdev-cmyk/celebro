@@ -34,7 +34,7 @@ Texto simples (sem nota própria) até haver fonte ou uso real.
 | Tema | Situação | Fonte |
 |---|---|---|
 | delimitação de quadro | a desenvolver | pendente |
-| CRC, LRC e checksum | a desenvolver | pendente |
+| CRC, LRC e checksum | [[CRC-16 Modbus RTU]] (CRC-16/MODBUS; LRC e checksum ainda a desenvolver) | parcial — testado em laboratório |
 | ordem de bytes e de palavras (float/int32 em registradores) | a desenvolver | pendente |
 
 ## Roteiro
