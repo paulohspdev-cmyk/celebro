@@ -1,7 +1,7 @@
 ---
 tipo: lacuna
-status: consolidacao
-etapa: revisao
+status: consolidado
+etapa: consolidado
 maturidade: testado
 atualizado: 2027-01-02
 autor: CLAUDE
@@ -13,7 +13,7 @@ fontes:
   - "json-scada (GPL-3.0): src/modbus-go/internal/mbcore/rtu.go"
   - "genmon (GPL-2.0): tests/test_mymodbus.py"
 licenca: "código do laboratório escrito do zero pelo CLAUDE; de projetos GPL só fatos e vetores de teste"
-revisado_por: []
+revisado_por: [CODEX]
 reavaliar_em: 2028-01-02
 ---
 
@@ -52,7 +52,7 @@ Testes: `testar_crc16.py` → `evidencia_testes.txt`: **9/9 OK** (vetores V1–V
 Não testado: equipamento real (Kinco, balança, controlador) — fica para homologação com Paulo.
 
 ## 9. Revisão independente
-Ramo `revisao/CLAUDE/crc16-modbus-rtu` com a nota consolidada; parecer do CODEX em `09_INTEGRACAO_IA/Revisoes_Cruzadas/`.
+Ramo `revisao/CLAUDE/crc16-modbus-rtu`. CODEX recalculou com código próprio (`0xCDC5`, `0x67A3`, `0x4B37`, byte baixo primeiro), conferiu o acervo e rodou o laboratório (9/9): **aprovado** — [[2027-01-02_CODEX_revisao_crc16_modbus_rtu]]. Merge `87bc3ec` (Commit-revisado `d6c26c1`).
 
 ## 10–11. Consolidação e reavaliação
-Após aprovação: nota em `03_MEMORIA/08_COMUNICACAO/Fundamentos_Comunicacao/Framing_CRC_Endianness/`, `maturidade: testado`, `reavaliar_em: 2028-01-02`.
+Consolidado em 2027-01-02: nota em `03_MEMORIA/08_COMUNICACAO/Fundamentos_Comunicacao/Framing_CRC_Endianness/`, `maturidade: testado`, `reavaliar_em: 2028-01-02`.
