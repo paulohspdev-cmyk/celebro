@@ -1,0 +1,11 @@
+Teste CRC-16/MODBUS - 2027-01-02 07:21:35 (horario local)
+OK    V1 quadro 01 03 00 00 00 0A -> 01 03 00 00 00 0A C5 CD (esperado final C5 CD)
+OK    V1 valor numerico do CRC = 0xCDC5 (plc4go escreve 0xC5CD = bytes na ordem do quadro)
+OK    V2 resposta 01 03 14 + 20x00 -> final A3 67 (esperado A3 67)
+OK    V3 check '123456789' = 0x4B37
+OK    V4 endereco 1 x 2 geram CRCs diferentes
+OK    P1 implementacao bit a bit == por tabela (10 000 entradas aleatorias)
+OK    P2 crc_ok aceita quadro valido
+OK    P2 crc_ok rejeita quadro com 1 bit trocado
+OK    P2 crc_ok rejeita CRC com bytes invertidos (alto primeiro)
+falhas: 0

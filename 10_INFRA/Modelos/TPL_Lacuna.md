@@ -8,6 +8,9 @@ fontes: []
 licenca:
 revisado_por: []
 prioridade: media
+etapa: lacuna
+projeto: []
+reavaliar_em:
 ---
 
 # {{title}}
@@ -15,4 +18,10 @@ prioridade: media
 ## O que não sabemos
 ## Por que importa
 ## Onde pesquisar (fontes confiáveis)
+## Licenças
+## Comparação
+## Laboratório e teste
+## Revisão independente
 ## Resultado
+
+Procedimento: [[PROC_APRENDIZADO_CONTINUO]].

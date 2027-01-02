@@ -133,3 +133,28 @@ views:
     sort:
       - property: file.mtime
         direction: DESC
+  - type: kanban
+    name: Aprendizado (lacunas por etapa)
+    filters:
+      and:
+        - tipo == "lacuna"
+    groupBy:
+      property: note.etapa
+      direction: ASC
+    groupOrder:
+      - lacuna
+      - fonte_oficial
+      - repositorios
+      - licencas
+      - extracao
+      - comparacao
+      - laboratorio
+      - teste
+      - revisao
+      - consolidado
+      - reavaliacao
+    order:
+      - file.name
+      - prioridade
+      - maturidade
+      - projeto

@@ -14,7 +14,7 @@ Fluxo com revisao (conteudo que precisa de outra IA ou de Paulo):
     celebro.py salvar  --ia CLAUDE -m "proposta"                 # publica a branch (pull request)
     celebro.py aprovar --ia CODEX --ramo revisao/CLAUDE/assunto  # revisor incorpora na main
 
-Leitura: status | buscar <termos> | indexar | historico <arquivo> | verificar
+Leitura: status | buscar <termos> | indexar | historico <arquivo> | verificar | lacunas | reavaliar
 Recuperacao: recuperar --ia X <arquivo> --versao <commit> | desfazer --ia X <commit>
 """
 from __future__ import annotations
@@ -698,6 +698,64 @@ def cmd_buscar(a):
         print(f"- {cam}  ({tit})\n    {' '.join(sn.split())}")
 
 
+# ----------------------------------------------------------------------------- aprendizado continuo
+ETAPAS = ["lacuna", "fonte_oficial", "repositorios", "licencas", "extracao", "comparacao", "laboratorio", "teste",
+          "revisao", "consolidado", "reavaliacao"]
+PRIORIDADE = {"alta": 0, "media": 1, "média": 1, "baixa": 2}
+
+
+def notas_md():
+    for p in arquivos_texto():
+        if p.suffix == ".md" and "/Documentos/" not in p.as_posix() and "10_INFRA/Modelos" not in p.as_posix():
+            yield p
+
+
+def cmd_lacunas(a):
+    """Lacunas abertas (tipo: lacuna), por prioridade e etapa (04_APRENDIZADO/PROC_APRENDIZADO_CONTINUO.md)."""
+    linhas = []
+    for p in notas_md():
+        fm = frontmatter(p.read_text(encoding="utf-8", errors="replace")[:3000])
+        if fm.get("tipo") != "lacuna" or fm.get("etapa") in ("consolidado", "reavaliacao") and not a.todas:
+            continue
+        et = fm.get("etapa", "lacuna")
+        n = ETAPAS.index(et) + 1 if et in ETAPAS else 0
+        linhas.append((PRIORIDADE.get(fm.get("prioridade", "media"), 1), -n, fm.get("prioridade", "media"),
+                       f"{n:>2}/11 {et}", fm.get("maturidade", "?"), fm.get("projeto", ""), p.relative_to(REPO).as_posix()))
+    if not linhas:
+        print("Nenhuma lacuna aberta.")
+    for _, _, pr, et, mat, proj, cam in sorted(linhas):
+        print(f"- [{pr}] etapa {et} | maturidade {mat} | projeto {proj}\n    {cam}")
+
+
+def cmd_reavaliar(a):
+    """Conhecimento a reavaliar: reavaliar_em vencido ou atualizado ha mais de --dias (padrao 365)."""
+    hoje = dt.date.today()
+    achados = []
+    for p in notas_md():
+        rel = p.relative_to(REPO).as_posix()
+        if not rel.startswith(("03_MEMORIA/", "04_APRENDIZADO/")):
+            continue
+        fm = frontmatter(p.read_text(encoding="utf-8", errors="replace")[:3000])
+        motivo = None
+        try:
+            if fm.get("reavaliar_em") and dt.date.fromisoformat(fm["reavaliar_em"][:10]) <= hoje:
+                motivo = f"reavaliar_em {fm['reavaliar_em']} vencido"
+        except ValueError:
+            motivo = f"reavaliar_em invalido: {fm.get('reavaliar_em')!r}"
+        if not motivo:
+            ref = fm.get("atualizado") or fm.get("migrado_em")
+            try:
+                dias = (hoje - dt.date.fromisoformat(ref[:10])).days if ref else None
+            except ValueError:
+                dias = None
+            if dias is not None and dias > a.dias:
+                motivo = f"{dias} dias sem atualizacao"
+        if motivo:
+            achados.append(f"- {rel}  ({motivo}; maturidade {fm.get('maturidade', '?')})")
+    print("\n".join(sorted(achados)) if achados else f"Nada a reavaliar (reavaliar_em vencido ou > {a.dias} dias).")
+    print(f"({len(achados)} nota(s))")
+
+
 # ----------------------------------------------------------------------------- verificacao
 def cmd_verificar(_):
     nomes = {p.stem for p in REPO.rglob("*.md") if ".git" not in p.parts}
@@ -780,6 +838,11 @@ def main(argv=None):
     p = sp.add_parser("desfazer", help="desfaz um commit com commit inverso (git revert)")
     p.add_argument("--ia", required=True); p.add_argument("commit"); p.add_argument("--local", action="store_true")
     p.set_defaults(f=cmd_desfazer)
+
+    p = sp.add_parser("lacunas", help="lacunas de conhecimento abertas, por prioridade e etapa")
+    p.add_argument("--todas", action="store_true", help="inclui consolidadas"); p.set_defaults(f=cmd_lacunas)
+    p = sp.add_parser("reavaliar", help="conhecimento com reavaliacao vencida ou desatualizado")
+    p.add_argument("--dias", type=int, default=365); p.set_defaults(f=cmd_reavaliar)
 
     sp.add_parser("verificar", help="frontmatter, links quebrados e segredos").set_defaults(f=cmd_verificar)
     sp.add_parser("_pre-commit").set_defaults(f=cmd_hook_pre_commit)
