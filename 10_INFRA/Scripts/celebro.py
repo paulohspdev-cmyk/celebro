@@ -661,7 +661,7 @@ def cmd_desfazer(a):
 # ----------------------------------------------------------------------------- pesquisa
 def arquivos_texto():
     for raiz, dirs, nomes in os.walk(REPO):
-        dirs[:] = [d for d in dirs if d not in IGNORAR_DIRS]
+        dirs[:] = [d for d in dirs if d not in IGNORAR_DIRS and not (Path(raiz) == REPO and d == "PROJETOS")]
         for n in nomes:
             if n.endswith((".md", ".base", ".canvas", ".txt", ".csv")):
                 yield Path(raiz, n)
